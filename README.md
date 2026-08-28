@@ -1,6 +1,8 @@
 # Wellness Pet Hospital
 
-Logical data model and presentation materials for the Wellness Pet Hospital MVP.
+Monorepo foundation for the Wellness Pet Hospital MVP. The repository keeps the
+operational application, data ingestion job, shared database contract,
+infrastructure definitions, and delivery documents versioned together.
 
 ## Data model
 
@@ -23,18 +25,35 @@ The recommended Google Cloud architecture follows:
 - Consumer: LINE/Email, Looker Studio, and Cloud Monitoring
 - Platform: Cloud Build, Artifact Registry, Backup, and PITR
 
-## Repository contents
+## Repository layout
 
-- `index.html` — interactive HTML presentation
-- `database/Wellness_Pet_Hospital.dbml` — schema for dbdiagram.io
-- `docs/Wellness_Pet_Hospital_Data_Dictionary.xlsx` — Excel data dictionary
-- `docs/Wellness_Pet_Hospital_Slides.html` — standalone presentation copy
+| Path | Responsibility | Deployment target |
+| --- | --- | --- |
+| `apps/web` | Future Next.js hospital application and API | Cloud Run Service |
+| `jobs/data-loader` | File validation and batch ingestion | Cloud Run Job |
+| `packages/database` | Executable schema, migrations, and seeds | Cloud SQL for PostgreSQL |
+| `packages/validation` | Shared validation contracts | Used by web and loader |
+| `packages/shared` | Shared types and utilities | Used by all TypeScript packages |
+| `infra/terraform` | Development and production GCP infrastructure | Google Cloud |
+| `database` | DBML and data-model documentation | dbdiagram.io |
+| `data` | Import templates and anonymized samples only | Not deployed |
+| `docs` | Architecture, presentation, and data dictionary | Vercel/static hosting |
+
+The directories are intentionally scaffolds. Application and infrastructure
+implementation will be added only when the relevant delivery phase begins.
+
+## Data ingestion boundary
+
+`Cloud Storage landing → Cloud Run Job → validation/staging → Cloud SQL`
+
+Never commit real customer, pet, clinical, payment, or exported production data.
+Only anonymized examples are allowed under `data/samples`.
 
 ## View the presentation
 
 Open `index.html` directly or serve the repository with any static HTTP server.
+The canonical presentation copy is also stored at `docs/presentation/index.html`.
 
 Production presentation:
 
 https://wellness-pet-hospital-slides-kanpiromnida-7976s-projects.vercel.app
-

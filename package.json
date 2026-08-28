@@ -1,0 +1,10 @@
+{
+  "name": "wellness-pet-hospital",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wellness Pet Hospital application, ingestion, data model, and infrastructure monorepo",
+  "scripts": {
+    "check:repo": "node scripts/check-repository.mjs"
+  },
+  "packageManager": "pnpm@10.0.0"
+}
