@@ -32,3 +32,5 @@ data/**/*.xlsx
 !data/templates/*.csv
 *.sql
 *.dump
+.vercel
+.env*
