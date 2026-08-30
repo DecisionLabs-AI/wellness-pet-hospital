@@ -63,7 +63,7 @@
     .closing{padding:0}.closing .hero-bg{filter:saturate(.85)}.closing-copy{left:72px;top:126px;width:640px;padding:32px 36px 34px;border-left:6px solid var(--teal);border-radius:0 14px 14px 0;background:rgba(255,255,255,.88);box-shadow:0 18px 46px rgba(25,50,75,.10);backdrop-filter:blur(7px)}.closing-copy h2{font-size:62px;margin-top:18px}.closing-copy p{margin-top:22px;font-size:19px;max-width:530px;color:#526970}.contact{margin-top:36px;padding-top:15px;border-top:1px solid var(--navy);font-size:14px;color:var(--navy);font-weight:700}
 
     .erd{padding:30px 46px 38px;background:var(--mint)}.erd-head{display:flex;justify-content:space-between;align-items:end;padding:0 16px 15px}.erd-head h2{font-size:42px;margin-top:5px}.erd-head p{font-size:13px;color:var(--teal);max-width:500px;text-align:right;overflow-wrap:anywhere}
-    .erd-stage{position:relative;height:650px;background:#fafffe;border:3px solid #fff;border-radius:14px;box-shadow:0 13px 34px rgba(25,50,75,.12);overflow:hidden;cursor:grab;touch-action:none;user-select:none}.erd-stage.dragging{cursor:grabbing}.erd-canvas{position:absolute;inset:18px;transform-origin:0 0;will-change:transform}.erd-svg{display:block;width:100%;height:100%;overflow:visible}.erd-svg .edge text{font-weight:800;paint-order:stroke;stroke:#fafffe;stroke-width:4px;stroke-linejoin:round}.erd-svg .edge path,.erd-svg .edge polygon{transition:opacity .15s ease,stroke-width .15s ease}.erd-svg .edge:hover path{stroke-width:2.6}.erd-svg .edge:hover text{font-size:10px}.erd-tools{position:absolute;right:16px;top:16px;display:flex;gap:7px;z-index:4;cursor:default}.erd-tools button{width:auto;min-width:38px;height:38px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:700;background:var(--navy)}.erd-domain-legend{position:absolute;left:18px;top:16px;z-index:4;display:flex;flex-wrap:wrap;gap:6px 10px;max-width:720px;padding:8px 10px;border:1px solid #d6e6e3;border-radius:9px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(25,50,75,.07);pointer-events:none}.erd-domain-legend span{display:flex;align-items:center;gap:5px;color:#50666c;font-size:9px;font-weight:700}.erd-domain-legend i{width:9px;height:9px;border-radius:3px;background:var(--domain-color)}.erd-help{position:absolute;left:18px;bottom:15px;padding:7px 12px;border-radius:8px;background:rgba(25,50,75,.9);color:#fff;font-size:11px;font-weight:600;pointer-events:none}.erd-stage:fullscreen,.erd-stage.pseudo-fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#fafffe}.erd-stage.pseudo-fullscreen{position:fixed;inset:0;z-index:100}.erd-stage:fullscreen .erd-canvas,.erd-stage.pseudo-fullscreen .erd-canvas{inset:28px}.erd-stage:fullscreen .erd-help,.erd-stage.pseudo-fullscreen .erd-help{bottom:22px;left:24px}.erd-stage:fullscreen .erd-tools,.erd-stage.pseudo-fullscreen .erd-tools{top:22px;right:24px}.erd-stage:fullscreen .erd-domain-legend,.erd-stage.pseudo-fullscreen .erd-domain-legend{top:22px;left:24px}
+    .erd-stage{position:relative;height:650px;background:#fafffe;border:3px solid #fff;border-radius:14px;box-shadow:0 13px 34px rgba(25,50,75,.12);overflow:hidden;cursor:grab;touch-action:none;user-select:none}.erd-stage.dragging{cursor:grabbing}.erd-canvas{position:absolute;inset:18px;transform-origin:0 0;will-change:transform}.erd-svg{display:block;width:100%;height:100%;overflow:visible}.erd-svg .edge text{font-weight:800;paint-order:stroke;stroke:#fafffe;stroke-width:4px;stroke-linejoin:round}.erd-svg .edge path,.erd-svg .edge polygon,.erd-svg .edge polyline{transition:opacity .15s ease,stroke-width .15s ease}.erd-svg .edge:hover path,.erd-svg .edge:hover polygon,.erd-svg .edge:hover polyline{stroke-width:2.6}.erd-svg .edge:hover text{font-size:10px}.erd-tools{position:absolute;right:16px;top:16px;display:flex;gap:7px;z-index:4;cursor:default}.erd-tools button{width:auto;min-width:38px;height:38px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:700;background:var(--navy)}.erd-domain-legend{position:absolute;left:18px;top:16px;z-index:4;display:flex;flex-wrap:wrap;gap:6px 10px;max-width:720px;padding:8px 10px;border:1px solid #d6e6e3;border-radius:9px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(25,50,75,.07);pointer-events:none}.erd-domain-legend span{display:flex;align-items:center;gap:5px;color:#50666c;font-size:9px;font-weight:700}.erd-domain-legend i{width:9px;height:9px;border-radius:3px;background:var(--domain-color)}.erd-help,.erd-cardinality-legend{position:absolute;bottom:15px;padding:7px 12px;border-radius:8px;background:rgba(25,50,75,.9);color:#fff;font-size:11px;font-weight:600;pointer-events:none}.erd-help{left:18px}.erd-cardinality-legend{right:18px;display:flex;gap:14px;background:rgba(255,255,255,.96);color:#314b55;border:1px solid #d6e6e3;box-shadow:0 4px 12px rgba(25,50,75,.07)}.erd-cardinality-legend span{display:flex;align-items:center;gap:6px}.erd-cardinality-legend i{font-style:normal;font-family:monospace;font-size:15px;font-weight:800;color:var(--teal);letter-spacing:-2px}.erd-stage:fullscreen,.erd-stage.pseudo-fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#fafffe}.erd-stage.pseudo-fullscreen{position:fixed;inset:0;z-index:100}.erd-stage:fullscreen .erd-canvas,.erd-stage.pseudo-fullscreen .erd-canvas{inset:28px}.erd-stage:fullscreen .erd-help,.erd-stage.pseudo-fullscreen .erd-help{bottom:22px;left:24px}.erd-stage:fullscreen .erd-cardinality-legend,.erd-stage.pseudo-fullscreen .erd-cardinality-legend{bottom:22px;right:24px}.erd-stage:fullscreen .erd-tools,.erd-stage.pseudo-fullscreen .erd-tools{top:22px;right:24px}.erd-stage:fullscreen .erd-domain-legend,.erd-stage.pseudo-fullscreen .erd-domain-legend{top:22px;left:24px}
 
     #progress{position:absolute;left:0;bottom:0;height:5px;background:var(--coral);z-index:20;transition:width .2s}
     #controls{position:absolute;right:17px;top:16px;display:flex;gap:7px;z-index:30;opacity:.58}#controls:hover{opacity:1}
@@ -1755,8 +1755,10 @@
 <g id="edge2" class="edge">
 <title>branches:e&#45;&gt;employees:w</title>
 <g id="a_edge2"><a xlink:title="branches 1 : Many employees">
-<path fill="none" stroke="#287d7a" stroke-width="1.35" d="M70.34,-829.33C70.34,-829.33 335.84,-829.33 335.84,-829.33 335.84,-829.33 335.84,-1061.56 335.84,-1061.56"/>
-<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.35" points="335.84,-1068.36 332.78,-1061.56 335.66,-1066.6 335.66,-1061.56 335.84,-1061.56 336.01,-1061.56 336.01,-1066.6 338.9,-1061.56 335.84,-1068.36"/>
+<path fill="none" stroke="#287d7a" stroke-width="1.45" d="M74.44,-829.33C74.44,-829.33 335.84,-829.33 335.84,-829.33 335.84,-829.33 335.84,-1061.16 335.84,-1061.16"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="71.16,-833.43 71.16,-825.23 72.8,-825.23 72.8,-833.43 71.16,-833.43"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="70.34,-829.33 74.44,-829.33"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="335.84,-1061.32 332.15,-1069.51 335.84,-1065.9 335.84,-1069.03 335.84,-1069.03 335.84,-1069.03 335.84,-1065.9 339.53,-1069.52 335.84,-1061.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="204.36" y="-1008.2" font-family="Lexend" font-size="8.00" fill="#287d7a">1 : Many</text>
@@ -1765,8 +1767,10 @@
 <g id="edge6" class="edge">
 <title>branches:e&#45;&gt;doctor_schedules:w</title>
 <g id="a_edge6"><a xlink:title="branches 1 : Many doctor_schedules">
-<path fill="none" stroke="#287d7a" stroke-width="1.35" d="M70.34,-808.67C70.34,-808.67 912.84,-808.67 912.84,-808.67 912.84,-808.67 912.84,-973.56 912.84,-973.56"/>
-<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.35" points="912.84,-980.36 909.78,-973.56 912.66,-978.6 912.66,-973.56 912.84,-973.56 913.01,-973.56 913.01,-978.6 915.9,-973.56 912.84,-980.36"/>
+<path fill="none" stroke="#287d7a" stroke-width="1.45" d="M74.44,-808.67C74.44,-808.67 912.84,-808.67 912.84,-808.67 912.84,-808.67 912.84,-973.16 912.84,-973.16"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="71.16,-812.77 71.16,-804.57 72.8,-804.57 72.8,-812.77 71.16,-812.77"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="70.34,-808.67 74.44,-808.67"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="912.84,-973.32 909.15,-981.51 912.84,-977.9 912.84,-981.03 912.84,-981.03 912.84,-981.03 912.84,-977.9 916.53,-981.52 912.84,-973.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="467.26" y="-890.2" font-family="Lexend" font-size="8.00" fill="#287d7a">1 : Many</text>
@@ -1775,8 +1779,10 @@
 <g id="edge7" class="edge">
 <title>branches:e&#45;&gt;appointments:w</title>
 <g id="a_edge7"><a xlink:title="branches 1 : Many appointments">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M70.34,-788C70.34,-788 1176.71,-788 1176.71,-788"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1183.51,-788 1176.71,-791.06 1181.75,-788.18 1176.71,-788.18 1176.71,-788 1176.71,-787.83 1181.75,-787.83 1176.71,-784.94 1183.51,-788"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M74.44,-788C74.44,-788 1176.31,-788 1176.31,-788"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="71.16,-792.1 71.16,-783.9 72.8,-783.9 72.8,-792.1 71.16,-792.1"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="70.34,-788 74.44,-788"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1176.47,-788 1184.67,-791.69 1181.05,-788 1184.18,-788 1184.18,-788 1184.18,-788 1181.05,-788 1184.67,-784.31 1176.47,-788"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="595.66" y="-765.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1785,8 +1791,10 @@
 <g id="edge10" class="edge">
 <title>branches:e&#45;&gt;visits:w</title>
 <g id="a_edge10"><a xlink:title="branches 1 : Many visits">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M70.34,-746.67C70.34,-746.67 1075.84,-746.67 1075.84,-746.67 1075.84,-746.67 1075.84,-671.4 1075.84,-671.4 1075.84,-671.4 1453.45,-671.4 1453.45,-671.4"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1460.25,-671.4 1453.45,-674.46 1458.5,-671.58 1453.45,-671.58 1453.45,-671.4 1453.45,-671.23 1458.5,-671.23 1453.45,-668.34 1460.25,-671.4"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M74.44,-746.67C74.44,-746.67 1075.84,-746.67 1075.84,-746.67 1075.84,-746.67 1075.84,-671.4 1075.84,-671.4 1075.84,-671.4 1453.06,-671.4 1453.06,-671.4"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="71.16,-750.77 71.16,-742.57 72.8,-742.57 72.8,-750.77 71.16,-750.77"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="70.34,-746.67 74.44,-746.67"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1453.21,-671.4 1461.41,-675.09 1457.8,-671.4 1460.93,-671.4 1460.93,-671.4 1460.93,-671.4 1457.8,-671.4 1461.41,-667.71 1453.21,-671.4"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="790.01" y="-815.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1795,8 +1803,10 @@
 <g id="edge23" class="edge">
 <title>branches:e&#45;&gt;invoices:w</title>
 <g id="a_edge23"><a xlink:title="branches 1 : Many invoices">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M75.84,-813C75.84,-813 75.84,-374.8 75.84,-374.8 75.84,-374.8 1772.32,-374.8 1772.32,-374.8"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="1779.12,-374.8 1772.32,-377.86 1777.37,-374.98 1772.32,-374.98 1772.32,-374.8 1772.32,-374.63 1777.37,-374.63 1772.32,-371.74 1779.12,-374.8"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M75.84,-808.9C75.84,-808.9 75.84,-374.8 75.84,-374.8 75.84,-374.8 1771.92,-374.8 1771.92,-374.8"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="79.94,-812.18 71.74,-812.18 71.74,-810.54 79.94,-810.54 79.94,-812.18"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="75.84,-813 75.84,-808.9"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1772.08,-374.8 1780.28,-378.49 1776.67,-374.8 1779.8,-374.8 1779.8,-374.8 1779.8,-374.8 1776.67,-374.8 1780.28,-371.11 1772.08,-374.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="994.34" y="-379.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -1805,8 +1815,10 @@
 <g id="edge1" class="edge">
 <title>customers:e&#45;&gt;pets:w</title>
 <g id="a_edge1"><a xlink:title="customers 1 : Many pets">
-<path fill="none" stroke="#4e89ae" stroke-width="1.35" d="M590.04,-308.07C590.04,-308.07 993.84,-308.07 993.84,-308.07 993.84,-308.07 993.84,-653.56 993.84,-653.56"/>
-<polygon fill="#4e89ae" stroke="#4e89ae" stroke-width="1.35" points="993.84,-660.36 990.78,-653.56 993.66,-658.6 993.66,-653.56 993.84,-653.56 994.01,-653.56 994.01,-658.6 996.9,-653.56 993.84,-660.36"/>
+<path fill="none" stroke="#4e89ae" stroke-width="1.45" d="M594.14,-308.07C594.14,-308.07 993.84,-308.07 993.84,-308.07 993.84,-308.07 993.84,-653.16 993.84,-653.16"/>
+<polygon fill="#4e89ae" stroke="#4e89ae" stroke-width="1.45" points="590.86,-312.17 590.86,-303.97 592.5,-303.97 592.5,-312.17 590.86,-312.17"/>
+<polyline fill="none" stroke="#4e89ae" stroke-width="1.45" points="590.04,-308.07 594.14,-308.07"/>
+<polygon fill="#4e89ae" stroke="#4e89ae" stroke-width="1.45" points="993.84,-653.32 990.15,-661.51 993.84,-657.9 993.84,-661.03 993.84,-661.03 993.84,-661.03 993.84,-657.9 997.53,-661.52 993.84,-653.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="790.01" y="-543.2" font-family="Lexend" font-size="8.00" fill="#4e89ae">1 : Many</text>
@@ -1815,8 +1827,10 @@
 <g id="edge24" class="edge">
 <title>customers:e&#45;&gt;invoices:w</title>
 <g id="a_edge24"><a xlink:title="customers 1 : Many invoices">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M590.04,-276.53C590.04,-276.53 1772.32,-276.53 1772.32,-276.53"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="1779.12,-276.53 1772.32,-279.59 1777.37,-276.71 1772.32,-276.71 1772.32,-276.53 1772.32,-276.36 1777.37,-276.36 1772.32,-273.47 1779.12,-276.53"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M594.14,-276.53C594.14,-276.53 1771.92,-276.53 1771.92,-276.53"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="590.86,-280.63 590.86,-272.43 592.5,-272.43 592.5,-280.63 590.86,-280.63"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="590.04,-276.53 594.14,-276.53"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1772.08,-276.53 1780.28,-280.22 1776.67,-276.53 1779.8,-276.53 1779.8,-276.53 1779.8,-276.53 1776.67,-276.53 1780.28,-272.84 1772.08,-276.53"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1271.08" y="-310.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -1825,8 +1839,10 @@
 <g id="edge8" class="edge">
 <title>pets:e&#45;&gt;appointments:w</title>
 <g id="a_edge8"><a xlink:title="pets 1 : Many appointments">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M993.84,-686C993.84,-686 993.84,-767.33 993.84,-767.33 993.84,-767.33 1176.71,-767.33 1176.71,-767.33"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1183.51,-767.33 1176.71,-770.39 1181.75,-767.51 1176.71,-767.51 1176.71,-767.33 1176.71,-767.16 1181.75,-767.16 1176.71,-764.27 1183.51,-767.33"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M993.84,-690.1C993.84,-690.1 993.84,-767.33 993.84,-767.33 993.84,-767.33 1176.31,-767.33 1176.31,-767.33"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="989.74,-686.82 997.94,-686.82 997.94,-688.46 989.74,-688.46 989.74,-686.82"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="993.84,-686 993.84,-690.1"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1176.47,-767.33 1184.67,-771.02 1181.05,-767.33 1184.18,-767.33 1184.18,-767.33 1184.18,-767.33 1181.05,-767.33 1184.67,-763.64 1176.47,-767.33"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1132.71" y="-737.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1835,8 +1851,10 @@
 <g id="edge11" class="edge">
 <title>pets:e&#45;&gt;visits:w</title>
 <g id="a_edge11"><a xlink:title="pets 1 : Many visits">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M988.99,-617.2C988.99,-617.2 1453.45,-617.2 1453.45,-617.2"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1460.25,-617.2 1453.45,-620.26 1458.5,-617.38 1453.45,-617.38 1453.45,-617.2 1453.45,-617.03 1458.5,-617.03 1453.45,-614.14 1460.25,-617.2"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M993.09,-617.2C993.09,-617.2 1453.06,-617.2 1453.06,-617.2"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="989.81,-621.3 989.81,-613.1 991.45,-613.1 991.45,-621.3 989.81,-621.3"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="988.99,-617.2 993.09,-617.2"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1453.21,-617.2 1461.41,-620.89 1457.8,-617.2 1460.93,-617.2 1460.93,-617.2 1460.93,-617.2 1457.8,-617.2 1461.41,-613.51 1453.21,-617.2"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1271.08" y="-695.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1845,8 +1863,10 @@
 <g id="edge25" class="edge">
 <title>pets:e&#45;&gt;invoices:w</title>
 <g id="a_edge25"><a xlink:title="pets 1 : Many invoices">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M988.99,-485.3C988.99,-485.3 1772.32,-485.3 1772.32,-485.3"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="1779.12,-485.3 1772.32,-488.36 1777.37,-485.48 1772.32,-485.48 1772.32,-485.3 1772.32,-485.13 1777.37,-485.13 1772.32,-482.24 1779.12,-485.3"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M993.09,-485.3C993.09,-485.3 1771.92,-485.3 1771.92,-485.3"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="989.81,-489.4 989.81,-481.2 991.45,-481.2 991.45,-489.4 989.81,-489.4"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="988.99,-485.3 993.09,-485.3"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1772.08,-485.3 1780.28,-488.99 1776.67,-485.3 1779.8,-485.3 1779.8,-485.3 1779.8,-485.3 1776.67,-485.3 1780.28,-481.61 1772.08,-485.3"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1409.46" y="-429.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -1855,8 +1875,11 @@
 <g id="edge3" class="edge">
 <title>employees:e&#45;&gt;doctors:w</title>
 <g id="a_edge3"><a xlink:title="employees 1 : 1 doctors">
-<path fill="none" stroke="#287d7a" stroke-width="1.35" d="M333.23,-1103.8C333.23,-1103.8 513.76,-1103.8 513.76,-1103.8"/>
-<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.35" points="520.56,-1103.8 513.76,-1106.86 518.81,-1103.98 513.76,-1103.98 513.76,-1103.8 513.76,-1103.63 518.81,-1103.63 513.76,-1100.74 520.56,-1103.8"/>
+<path fill="none" stroke="#287d7a" stroke-width="1.45" d="M337.33,-1103.8C337.33,-1103.8 518.11,-1103.8 518.11,-1103.8"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="334.05,-1107.9 334.05,-1099.7 335.69,-1099.7 335.69,-1107.9 334.05,-1107.9"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="333.23,-1103.8 337.33,-1103.8"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="521.39,-1099.7 521.39,-1107.9 519.75,-1107.9 519.75,-1099.7 521.39,-1099.7"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="522.21,-1103.8 518.11,-1103.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="467.26" y="-1108.2" font-family="Lexend" font-size="8.00" fill="#287d7a">1 : 1</text>
@@ -1865,8 +1888,11 @@
 <g id="edge4" class="edge">
 <title>employees:e&#45;&gt;nurses:w</title>
 <g id="a_edge4"><a xlink:title="employees 1 : 1 nurses">
-<path fill="none" stroke="#287d7a" stroke-width="1.35" d="M333.23,-1037C333.23,-1037 701.18,-1037 701.18,-1037"/>
-<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.35" points="707.98,-1037 701.18,-1040.06 706.22,-1037.18 701.18,-1037.18 701.18,-1037 701.18,-1036.83 706.22,-1036.83 701.18,-1033.94 707.98,-1037"/>
+<path fill="none" stroke="#287d7a" stroke-width="1.45" d="M337.33,-1037C337.33,-1037 705.52,-1037 705.52,-1037"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="334.05,-1041.1 334.05,-1032.9 335.69,-1032.9 335.69,-1041.1 334.05,-1041.1"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="333.23,-1037 337.33,-1037"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="708.8,-1032.9 708.8,-1041.1 707.16,-1041.1 707.16,-1032.9 708.8,-1032.9"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="709.62,-1037 705.52,-1037"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="467.26" y="-1039.2" font-family="Lexend" font-size="8.00" fill="#287d7a">1 : 1</text>
@@ -1875,8 +1901,10 @@
 <g id="edge22" class="edge">
 <title>employees:e&#45;&gt;vaccinations:w</title>
 <g id="a_edge22"><a xlink:title="employees 1 : Many vaccinations">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M335.84,-1094C335.84,-1094 335.84,-1341.67 335.84,-1341.67 335.84,-1341.67 1746.15,-1341.67 1746.15,-1341.67"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="1752.95,-1341.67 1746.15,-1344.73 1751.2,-1341.84 1746.15,-1341.84 1746.15,-1341.67 1746.15,-1341.49 1751.2,-1341.49 1746.15,-1338.61 1752.95,-1341.67"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M335.84,-1098.1C335.84,-1098.1 335.84,-1341.67 335.84,-1341.67 335.84,-1341.67 1745.76,-1341.67 1745.76,-1341.67"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="331.74,-1094.82 339.94,-1094.82 339.94,-1096.46 331.74,-1096.46 331.74,-1094.82"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="335.84,-1094 335.84,-1098.1"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1745.91,-1341.67 1754.11,-1345.36 1750.5,-1341.67 1753.63,-1341.67 1753.63,-1341.67 1753.63,-1341.67 1750.5,-1341.67 1754.11,-1337.98 1745.91,-1341.67"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1132.71" y="-1318.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -1885,8 +1913,10 @@
 <g id="edge5" class="edge">
 <title>doctors:e&#45;&gt;doctor_schedules:w</title>
 <g id="a_edge5"><a xlink:title="doctors 1 : Many doctor_schedules">
-<path fill="none" stroke="#287d7a" stroke-width="1.35" d="M587.53,-1121.93C587.53,-1121.93 993.84,-1121.93 993.84,-1121.93 993.84,-1121.93 993.84,-1014.44 993.84,-1014.44"/>
-<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.35" points="993.84,-1007.64 996.9,-1014.44 994.01,-1009.4 994.01,-1014.44 993.84,-1014.44 993.66,-1014.44 993.66,-1009.4 990.78,-1014.44 993.84,-1007.64"/>
+<path fill="none" stroke="#287d7a" stroke-width="1.45" d="M591.63,-1121.93C591.63,-1121.93 993.84,-1121.93 993.84,-1121.93 993.84,-1121.93 993.84,-1014.84 993.84,-1014.84"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="588.35,-1126.03 588.35,-1117.83 589.99,-1117.83 589.99,-1126.03 588.35,-1126.03"/>
+<polyline fill="none" stroke="#287d7a" stroke-width="1.45" points="587.53,-1121.93 591.63,-1121.93"/>
+<polygon fill="#287d7a" stroke="#287d7a" stroke-width="1.45" points="993.84,-1014.68 997.53,-1006.48 993.84,-1010.1 993.84,-1006.97 993.84,-1006.97 993.84,-1006.97 993.84,-1010.1 990.15,-1006.49 993.84,-1014.68"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="790.01" y="-1131.2" font-family="Lexend" font-size="8.00" fill="#287d7a">1 : Many</text>
@@ -1895,8 +1925,10 @@
 <g id="edge13" class="edge">
 <title>doctors:e&#45;&gt;visits:w</title>
 <g id="a_edge13"><a xlink:title="doctors 1 : Many visits">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M587.53,-1144.27C587.53,-1144.27 1453.45,-1144.27 1453.45,-1144.27"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1460.25,-1144.27 1453.45,-1147.33 1458.5,-1144.44 1453.45,-1144.44 1453.45,-1144.27 1453.45,-1144.09 1458.5,-1144.09 1453.45,-1141.21 1460.25,-1144.27"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M591.63,-1144.27C591.63,-1144.27 1453.06,-1144.27 1453.06,-1144.27"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="588.35,-1148.37 588.35,-1140.17 589.99,-1140.17 589.99,-1148.37 588.35,-1148.37"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="587.53,-1144.27 591.63,-1144.27"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1453.21,-1144.27 1461.41,-1147.96 1457.8,-1144.27 1460.93,-1144.27 1460.93,-1144.27 1460.93,-1144.27 1457.8,-1144.27 1461.41,-1140.58 1453.21,-1144.27"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1132.71" y="-1154.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1905,8 +1937,10 @@
 <g id="edge16" class="edge">
 <title>doctors:e&#45;&gt;visit_queues:w</title>
 <g id="a_edge16"><a xlink:title="doctors 1 : Many visit_queues">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M587.53,-1182.1C587.53,-1182.1 1772.29,-1182.1 1772.29,-1182.1"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1779.09,-1182.1 1772.29,-1185.16 1777.33,-1182.28 1772.29,-1182.28 1772.29,-1182.1 1772.29,-1181.93 1777.33,-1181.93 1772.29,-1179.04 1779.09,-1182.1"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M591.63,-1182.1C591.63,-1182.1 1771.89,-1182.1 1771.89,-1182.1"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="588.35,-1186.2 588.35,-1178 589.99,-1178 589.99,-1186.2 588.35,-1186.2"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="587.53,-1182.1 591.63,-1182.1"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1772.05,-1182.1 1780.25,-1185.79 1776.63,-1182.1 1779.76,-1182.1 1779.76,-1182.1 1779.76,-1182.1 1776.63,-1182.1 1780.25,-1178.41 1772.05,-1182.1"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1271.08" y="-1209.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1915,8 +1949,10 @@
 <g id="edge14" class="edge">
 <title>nurses:e&#45;&gt;visits:w</title>
 <g id="a_edge14"><a xlink:title="nurses 1 : Many visits">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M788.82,-1084.6C788.82,-1084.6 1453.45,-1084.6 1453.45,-1084.6"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1460.25,-1084.6 1453.45,-1087.66 1458.5,-1084.78 1453.45,-1084.78 1453.45,-1084.6 1453.45,-1084.43 1458.5,-1084.43 1453.45,-1081.54 1460.25,-1084.6"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M792.92,-1084.6C792.92,-1084.6 1453.06,-1084.6 1453.06,-1084.6"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="789.64,-1088.7 789.64,-1080.5 791.28,-1080.5 791.28,-1088.7 789.64,-1088.7"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="788.82,-1084.6 792.92,-1084.6"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1453.21,-1084.6 1461.41,-1088.29 1457.8,-1084.6 1460.93,-1084.6 1460.93,-1084.6 1460.93,-1084.6 1457.8,-1084.6 1461.41,-1080.91 1453.21,-1084.6"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1132.71" y="-1090.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1925,8 +1961,10 @@
 <g id="edge9" class="edge">
 <title>doctor_schedules:e&#45;&gt;appointments:w</title>
 <g id="a_edge9"><a xlink:title="doctor_schedules 1 : Many appointments">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M1003.18,-909.8C1003.18,-909.8 1176.71,-909.8 1176.71,-909.8"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1183.51,-909.8 1176.71,-912.86 1181.75,-909.98 1176.71,-909.98 1176.71,-909.8 1176.71,-909.63 1181.75,-909.63 1176.71,-906.74 1183.51,-909.8"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M1007.28,-909.8C1007.28,-909.8 1176.31,-909.8 1176.31,-909.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1004,-913.9 1004,-905.7 1005.64,-905.7 1005.64,-913.9 1004,-913.9"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="1003.18,-909.8 1007.28,-909.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1176.47,-909.8 1184.67,-913.49 1181.05,-909.8 1184.18,-909.8 1184.18,-909.8 1184.18,-909.8 1181.05,-909.8 1184.67,-906.11 1176.47,-909.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1132.71" y="-988.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1935,8 +1973,10 @@
 <g id="edge12" class="edge">
 <title>appointments:e&#45;&gt;visits:w</title>
 <g id="a_edge12"><a xlink:title="appointments 1 : Many visits">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M1279.93,-847.8C1279.93,-847.8 1453.45,-847.8 1453.45,-847.8"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1460.25,-847.8 1453.45,-850.86 1458.5,-847.98 1453.45,-847.98 1453.45,-847.8 1453.45,-847.63 1458.5,-847.63 1453.45,-844.74 1460.25,-847.8"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M1284.03,-847.8C1284.03,-847.8 1453.06,-847.8 1453.06,-847.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1280.75,-851.9 1280.75,-843.7 1282.39,-843.7 1282.39,-851.9 1280.75,-851.9"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="1279.93,-847.8 1284.03,-847.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1453.21,-847.8 1461.41,-851.49 1457.8,-847.8 1460.93,-847.8 1460.93,-847.8 1460.93,-847.8 1457.8,-847.8 1461.41,-844.11 1453.21,-847.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1409.46" y="-956.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : Many</text>
@@ -1945,8 +1985,11 @@
 <g id="edge15" class="edge">
 <title>visits:e&#45;&gt;visit_queues:w</title>
 <g id="a_edge15"><a xlink:title="visits 1 : 1 visit_queues">
-<path fill="none" stroke="#735da5" stroke-width="1.35" d="M1568.87,-1108.8C1568.87,-1108.8 1772.29,-1108.8 1772.29,-1108.8"/>
-<polygon fill="#735da5" stroke="#735da5" stroke-width="1.35" points="1779.09,-1108.8 1772.29,-1111.86 1777.33,-1108.98 1772.29,-1108.98 1772.29,-1108.8 1772.29,-1108.63 1777.33,-1108.63 1772.29,-1105.74 1779.09,-1108.8"/>
+<path fill="none" stroke="#735da5" stroke-width="1.45" d="M1572.97,-1108.8C1572.97,-1108.8 1776.63,-1108.8 1776.63,-1108.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1569.69,-1112.9 1569.69,-1104.7 1571.33,-1104.7 1571.33,-1112.9 1569.69,-1112.9"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="1568.87,-1108.8 1572.97,-1108.8"/>
+<polygon fill="#735da5" stroke="#735da5" stroke-width="1.45" points="1779.91,-1104.7 1779.91,-1112.9 1778.27,-1112.9 1778.27,-1104.7 1779.91,-1104.7"/>
+<polyline fill="none" stroke="#735da5" stroke-width="1.45" points="1780.73,-1108.8 1776.63,-1108.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1702.16" y="-1251.2" font-family="Lexend" font-size="8.00" fill="#735da5">1 : 1</text>
@@ -1955,8 +1998,10 @@
 <g id="edge17" class="edge">
 <title>visits:e&#45;&gt;prescriptions:w</title>
 <g id="a_edge17"><a xlink:title="visits 1 : Many prescriptions">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M1568.87,-964.8C1568.87,-964.8 1782.86,-964.8 1782.86,-964.8"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="1789.66,-964.8 1782.86,-967.86 1787.91,-964.98 1782.86,-964.98 1782.86,-964.8 1782.86,-964.63 1787.91,-964.63 1782.86,-961.74 1789.66,-964.8"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M1572.97,-964.8C1572.97,-964.8 1782.47,-964.8 1782.47,-964.8"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1569.69,-968.9 1569.69,-960.7 1571.33,-960.7 1571.33,-968.9 1569.69,-968.9"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="1568.87,-964.8 1572.97,-964.8"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1782.62,-964.8 1790.82,-968.49 1787.21,-964.8 1790.34,-964.8 1790.34,-964.8 1790.34,-964.8 1787.21,-964.8 1790.82,-961.11 1782.62,-964.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1702.16" y="-1047.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -1965,8 +2010,10 @@
 <g id="edge20" class="edge">
 <title>visits:e&#45;&gt;vaccinations:w</title>
 <g id="a_edge20"><a xlink:title="visits 1 : Many vaccinations">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M1645.84,-1127C1645.84,-1127 1645.84,-1330.33 1645.84,-1330.33 1645.84,-1330.33 1746.15,-1330.33 1746.15,-1330.33"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="1752.95,-1330.33 1746.15,-1333.39 1751.2,-1330.51 1746.15,-1330.51 1746.15,-1330.33 1746.15,-1330.16 1751.2,-1330.16 1746.15,-1327.27 1752.95,-1330.33"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M1645.84,-1131.1C1645.84,-1131.1 1645.84,-1330.33 1645.84,-1330.33 1645.84,-1330.33 1745.76,-1330.33 1745.76,-1330.33"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1641.74,-1127.82 1649.94,-1127.82 1649.94,-1129.46 1641.74,-1129.46 1641.74,-1127.82"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="1645.84,-1127 1645.84,-1131.1"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1745.91,-1330.33 1754.11,-1334.02 1750.5,-1330.33 1753.63,-1330.33 1753.63,-1330.33 1753.63,-1330.33 1750.5,-1330.33 1754.11,-1326.64 1745.91,-1330.33"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1702.16" y="-1290.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -1975,8 +2022,10 @@
 <g id="edge26" class="edge">
 <title>visits:e&#45;&gt;invoices:w</title>
 <g id="a_edge26"><a xlink:title="visits 1 : Many invoices">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M1568.87,-573.8C1568.87,-573.8 1785.84,-573.8 1785.84,-573.8 1785.84,-573.8 1785.84,-433.44 1785.84,-433.44"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="1785.84,-426.64 1788.9,-433.44 1786.01,-428.4 1786.01,-433.44 1785.84,-433.44 1785.66,-433.44 1785.66,-428.4 1782.78,-433.44 1785.84,-426.64"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M1572.97,-573.8C1572.97,-573.8 1785.84,-573.8 1785.84,-573.8 1785.84,-573.8 1785.84,-433.84 1785.84,-433.84"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1569.69,-577.9 1569.69,-569.7 1571.33,-569.7 1571.33,-577.9 1569.69,-577.9"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="1568.87,-573.8 1572.97,-573.8"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1785.84,-433.68 1789.53,-425.48 1785.84,-429.1 1785.84,-425.97 1785.84,-425.97 1785.84,-425.97 1785.84,-429.1 1782.15,-425.49 1785.84,-433.68"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1702.16" y="-471.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -1985,8 +2034,10 @@
 <g id="edge19" class="edge">
 <title>products:e&#45;&gt;prescription_items:w</title>
 <g id="a_edge19"><a xlink:title="products 1 : Many prescription_items">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M1556.07,-1659.1C1556.07,-1659.1 2085.84,-1659.1 2085.84,-1659.1 2085.84,-1659.1 2085.84,-1845.56 2085.84,-1845.56"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="2085.84,-1852.36 2082.78,-1845.56 2085.66,-1850.6 2085.66,-1845.56 2085.84,-1845.56 2086.01,-1845.56 2086.01,-1850.6 2088.9,-1845.56 2085.84,-1852.36"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M1560.17,-1659.1C1560.17,-1659.1 2085.84,-1659.1 2085.84,-1659.1 2085.84,-1659.1 2085.84,-1845.16 2085.84,-1845.16"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1556.89,-1663.2 1556.89,-1655 1558.53,-1655 1558.53,-1663.2 1556.89,-1663.2"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="1556.07,-1659.1 1560.17,-1659.1"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="2085.84,-1845.32 2082.15,-1853.51 2085.84,-1849.9 2085.84,-1853.03 2085.84,-1853.03 2085.84,-1853.03 2085.84,-1849.9 2089.53,-1853.52 2085.84,-1845.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1866.39" y="-1761.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -1995,8 +2046,10 @@
 <g id="edge21" class="edge">
 <title>products:e&#45;&gt;vaccinations:w</title>
 <g id="a_edge21"><a xlink:title="products 1 : Many vaccinations">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M1556.07,-1445.8C1556.07,-1445.8 1746.15,-1445.8 1746.15,-1445.8"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="1752.95,-1445.8 1746.15,-1448.86 1751.2,-1445.98 1746.15,-1445.98 1746.15,-1445.8 1746.15,-1445.63 1751.2,-1445.63 1746.15,-1442.74 1752.95,-1445.8"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M1560.17,-1445.8C1560.17,-1445.8 1745.76,-1445.8 1745.76,-1445.8"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1556.89,-1449.9 1556.89,-1441.7 1558.53,-1441.7 1558.53,-1449.9 1556.89,-1449.9"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="1556.07,-1445.8 1560.17,-1445.8"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1745.91,-1445.8 1754.11,-1449.49 1750.5,-1445.8 1753.63,-1445.8 1753.63,-1445.8 1753.63,-1445.8 1750.5,-1445.8 1754.11,-1442.11 1745.91,-1445.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1702.16" y="-1507.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -2005,8 +2058,10 @@
 <g id="edge28" class="edge">
 <title>products:e&#45;&gt;invoice_items:w</title>
 <g id="a_edge28"><a xlink:title="products 1 : Many invoice_items">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M1556.07,-1594.1C1556.07,-1594.1 2082.38,-1594.1 2082.38,-1594.1"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="2089.18,-1594.1 2082.38,-1597.16 2087.43,-1594.28 2082.38,-1594.28 2082.38,-1594.1 2082.38,-1593.93 2087.43,-1593.93 2082.38,-1591.04 2089.18,-1594.1"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M1560.17,-1594.1C1560.17,-1594.1 2081.99,-1594.1 2081.99,-1594.1"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1556.89,-1598.2 1556.89,-1590 1558.53,-1590 1558.53,-1598.2 1556.89,-1598.2"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="1556.07,-1594.1 1560.17,-1594.1"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="2082.14,-1594.1 2090.34,-1597.79 2086.73,-1594.1 2089.86,-1594.1 2089.86,-1594.1 2089.86,-1594.1 2086.73,-1594.1 2090.34,-1590.41 2082.14,-1594.1"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1866.39" y="-1589.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -2015,8 +2070,10 @@
 <g id="edge18" class="edge">
 <title>prescriptions:e&#45;&gt;prescription_items:w</title>
 <g id="a_edge18"><a xlink:title="prescriptions 1 : Many prescription_items">
-<path fill="none" stroke="#d46f5c" stroke-width="1.35" d="M1868.86,-964.8C1868.86,-964.8 2087.84,-964.8 2087.84,-964.8 2087.84,-964.8 2087.84,-1869.56 2087.84,-1869.56"/>
-<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.35" points="2087.84,-1876.36 2084.78,-1869.56 2087.66,-1874.6 2087.66,-1869.56 2087.84,-1869.56 2088.01,-1869.56 2088.01,-1874.6 2090.9,-1869.56 2087.84,-1876.36"/>
+<path fill="none" stroke="#d46f5c" stroke-width="1.45" d="M1872.96,-964.8C1872.96,-964.8 2087.84,-964.8 2087.84,-964.8 2087.84,-964.8 2087.84,-1869.16 2087.84,-1869.16"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="1869.68,-968.9 1869.68,-960.7 1871.32,-960.7 1871.32,-968.9 1869.68,-968.9"/>
+<polyline fill="none" stroke="#d46f5c" stroke-width="1.45" points="1868.86,-964.8 1872.96,-964.8"/>
+<polygon fill="#d46f5c" stroke="#d46f5c" stroke-width="1.45" points="2087.84,-1869.32 2084.15,-1877.51 2087.84,-1873.9 2087.84,-1877.03 2087.84,-1877.03 2087.84,-1877.03 2087.84,-1873.9 2091.53,-1877.52 2087.84,-1869.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2030.62" y="-1854.2" font-family="Lexend" font-size="8.00" fill="#d46f5c">1 : Many</text>
@@ -2025,8 +2082,10 @@
 <g id="edge27" class="edge">
 <title>invoices:e&#45;&gt;invoice_items:w</title>
 <g id="a_edge27"><a xlink:title="invoices 1 : Many invoice_items">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M1946.84,-521C1946.84,-521 1946.84,-743.8 1946.84,-743.8 1946.84,-743.8 2176.84,-743.8 2176.84,-743.8 2176.84,-743.8 2176.84,-1577.56 2176.84,-1577.56"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="2176.84,-1584.36 2173.78,-1577.56 2176.66,-1582.6 2176.66,-1577.56 2176.84,-1577.56 2177.01,-1577.56 2177.01,-1582.6 2179.9,-1577.56 2176.84,-1584.36"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M1946.84,-525.1C1946.84,-525.1 1946.84,-743.8 1946.84,-743.8 1946.84,-743.8 2176.84,-743.8 2176.84,-743.8 2176.84,-743.8 2176.84,-1577.16 2176.84,-1577.16"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1942.74,-521.82 1950.94,-521.82 1950.94,-523.46 1942.74,-523.46 1942.74,-521.82"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="1946.84,-521 1946.84,-525.1"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="2176.84,-1577.32 2173.15,-1585.51 2176.84,-1581.9 2176.84,-1585.03 2176.84,-1585.03 2176.84,-1585.03 2176.84,-1581.9 2180.53,-1585.52 2176.84,-1577.32"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2030.62" y="-1631.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -2035,8 +2094,10 @@
 <g id="edge29" class="edge">
 <title>invoices:e&#45;&gt;payments:w</title>
 <g id="a_edge29"><a xlink:title="invoices 1 : Many payments">
-<path fill="none" stroke="#355070" stroke-width="1.35" d="M1866.67,-438.8C1866.67,-438.8 2082.11,-438.8 2082.11,-438.8"/>
-<polygon fill="#355070" stroke="#355070" stroke-width="1.35" points="2088.91,-438.8 2082.11,-441.86 2087.16,-438.98 2082.11,-438.98 2082.11,-438.8 2082.11,-438.63 2087.16,-438.63 2082.11,-435.74 2088.91,-438.8"/>
+<path fill="none" stroke="#355070" stroke-width="1.45" d="M1870.77,-438.8C1870.77,-438.8 2081.72,-438.8 2081.72,-438.8"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="1867.49,-442.9 1867.49,-434.7 1869.13,-434.7 1869.13,-442.9 1867.49,-442.9"/>
+<polyline fill="none" stroke="#355070" stroke-width="1.45" points="1866.67,-438.8 1870.77,-438.8"/>
+<polygon fill="#355070" stroke="#355070" stroke-width="1.45" points="2081.87,-438.8 2090.07,-442.49 2086.46,-438.8 2089.59,-438.8 2089.59,-438.8 2089.59,-438.8 2086.46,-438.8 2090.07,-435.11 2081.87,-438.8"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2030.62" y="-523.2" font-family="Lexend" font-size="8.00" fill="#355070">1 : Many</text>
@@ -3646,7 +3707,8 @@
       <button type="button" id="erdFullscreen" aria-label="View ER diagram fullscreen">⛶</button>
     </div>
     <div class="erd-domain-legend"><span><i style="--domain-color:#287D7A"></i>Organization & Workforce</span><span><i style="--domain-color:#4E89AE"></i>Customer & Pet</span><span><i style="--domain-color:#735DA5"></i>Service Operations</span><span><i style="--domain-color:#D46F5C"></i>Clinical Care</span><span><i style="--domain-color:#4F7D68"></i>Product Master</span><span><i style="--domain-color:#355070"></i>Billing & Payment</span></div>
-    <div class="erd-help">ลากเพื่อเลื่อน • Scroll เพื่อซูม • 1 : Many = หนึ่งรายการเชื่อมได้หลายรายการ</div>
+    <div class="erd-help">ลากเพื่อเลื่อน • Scroll เพื่อซูม</div>
+    <div class="erd-cardinality-legend" aria-label="Crow's Foot cardinality legend"><span><i>|—|</i> 1 : 1</span><span><i>|—&lt;</i> 1 : Many</span></div>
   </div>
   <div class="footer"><b>Wellness Pet Hospital</b><span>32 / 33</span></div>
 </section>
