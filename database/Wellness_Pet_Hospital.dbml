@@ -3,7 +3,7 @@ Project wellness_pet_hospital {
   Note: 'Relational OLTP database for Wellness Pet Hospital; scalar fields only, no semi-structured data; pragmatic denormalization for pet species and breed'
 }
 
-Table branches [note: 'เก็บข้อมูลสาขาและที่อยู่แบบมีโครงสร้างไว้ในตารางเดียว'] {
+Table branches [headercolor: #287D7A, note: 'เก็บข้อมูลสาขาและที่อยู่แบบมีโครงสร้างไว้ในตารางเดียว'] {
   branch_id bigint [pk, increment, not null, note: 'รหัสสาขา']
   name varchar(150) [not null, note: 'ชื่อสาขา']
   phone varchar(30) [note: 'หมายเลขโทรศัพท์ของสาขา']
@@ -17,7 +17,7 @@ Table branches [note: 'เก็บข้อมูลสาขาและที
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่สร้างข้อมูล']
 }
 
-Table customers [note: 'เก็บข้อมูลลูกค้าและที่อยู่หลักแบบมีโครงสร้างในตารางเดียว'] {
+Table customers [headercolor: #4E89AE, note: 'เก็บข้อมูลลูกค้าและที่อยู่หลักแบบมีโครงสร้างในตารางเดียว'] {
   customer_id bigint [pk, increment, not null, note: 'รหัสลูกค้า']
   first_name varchar(100) [not null, note: 'ชื่อลูกค้า']
   last_name varchar(100) [note: 'นามสกุลลูกค้า']
@@ -33,7 +33,7 @@ Table customers [note: 'เก็บข้อมูลลูกค้าแล�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่ลงทะเบียน']
 }
 
-Table pets [note: 'เก็บข้อมูลประจำตัวสัตว์เลี้ยง พร้อมชนิดและสายพันธุ์ไว้ในตารางเดียว'] {
+Table pets [headercolor: #4E89AE, note: 'เก็บข้อมูลประจำตัวสัตว์เลี้ยง พร้อมชนิดและสายพันธุ์ไว้ในตารางเดียว'] {
   pet_id bigint [pk, increment, not null, note: 'รหัสสัตว์เลี้ยง']
   customer_id bigint [not null, note: 'รหัสเจ้าของ อ้างอิง customers.customer_id']
   name varchar(100) [not null, note: 'ชื่อสัตว์เลี้ยง']
@@ -48,7 +48,7 @@ Table pets [note: 'เก็บข้อมูลประจำตัวสั�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่ลงทะเบียน']
 }
 
-Table employees [note: 'เก็บข้อมูลบุคลากรร่วมของโรงพยาบาล'] {
+Table employees [headercolor: #287D7A, note: 'เก็บข้อมูลบุคลากรร่วมของโรงพยาบาล'] {
   employee_id bigint [pk, increment, not null, note: 'รหัสบุคลากร']
   branch_id bigint [not null, note: 'รหัสสาขาประจำ อ้างอิง branches.branch_id']
   employee_code varchar(30) [not null, unique, note: 'รหัสบุคลากรภายใน']
@@ -58,20 +58,20 @@ Table employees [note: 'เก็บข้อมูลบุคลากรร�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่สร้างข้อมูล']
 }
 
-Table doctors [note: 'เก็บข้อมูลวิชาชีพของสัตวแพทย์แยกจาก Visit และตารางทำงาน'] {
+Table doctors [headercolor: #287D7A, note: 'เก็บข้อมูลวิชาชีพของสัตวแพทย์แยกจาก Visit และตารางทำงาน'] {
   doctor_id bigint [pk, increment, not null, note: 'รหัสสัตวแพทย์']
   employee_id bigint [not null, unique, note: 'รหัสบุคลากร อ้างอิง employees.employee_id']
   license_no varchar(100) [not null, unique, note: 'เลขที่ใบอนุญาตประกอบวิชาชีพสัตวแพทย์']
   specialty varchar(150) [note: 'ความเชี่ยวชาญหลัก']
 }
 
-Table nurses [note: 'เก็บข้อมูลพยาบาลที่รับเรื่องและทำ Triage'] {
+Table nurses [headercolor: #287D7A, note: 'เก็บข้อมูลพยาบาลที่รับเรื่องและทำ Triage'] {
   nurse_id bigint [pk, increment, not null, note: 'รหัสพยาบาลสัตว์']
   employee_id bigint [not null, unique, note: 'รหัสบุคลากร อ้างอิง employees.employee_id']
   certification_no varchar(100) [note: 'เลขที่ใบรับรองหรือคุณวุฒิที่เกี่ยวข้อง']
 }
 
-Table doctor_schedules [note: 'เก็บช่วงเวลาที่หมอเข้าปฏิบัติงานจริงในแต่ละสาขา'] {
+Table doctor_schedules [headercolor: #287D7A, note: 'เก็บช่วงเวลาที่หมอเข้าปฏิบัติงานจริงในแต่ละสาขา'] {
   doctor_schedule_id bigint [pk, increment, not null, note: 'รหัสตารางปฏิบัติงาน']
   doctor_id bigint [not null, note: 'รหัสสัตวแพทย์ อ้างอิง doctors.doctor_id']
   branch_id bigint [not null, note: 'รหัสสาขาที่ปฏิบัติงาน อ้างอิง branches.branch_id']
@@ -82,7 +82,7 @@ Table doctor_schedules [note: 'เก็บช่วงเวลาที่ห�
   status varchar(30) [not null, default: 'available', note: 'สถานะ เช่น available, unavailable หรือ leave']
 }
 
-Table appointments [note: 'เก็บการจองล่วงหน้าของสัตว์เลี้ยงใน Schedule หมอ'] {
+Table appointments [headercolor: #735DA5, note: 'เก็บการจองล่วงหน้าของสัตว์เลี้ยงใน Schedule หมอ'] {
   appointment_id bigint [pk, increment, not null, note: 'รหัสการนัดหมาย']
   branch_id bigint [not null, note: 'รหัสสาขา อ้างอิง branches.branch_id']
   pet_id bigint [not null, note: 'รหัสสัตว์เลี้ยง อ้างอิง pets.pet_id']
@@ -94,7 +94,7 @@ Table appointments [note: 'เก็บการจองล่วงหน้�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่สร้างนัดหมาย']
 }
 
-Table visits [note: 'เป็นเวชระเบียนหลักของการมารับบริการแต่ละครั้ง ทั้ง Walk-in และ Appointment รวมข้อมูลรับเรื่องและ Triage หนึ่งชุด'] {
+Table visits [headercolor: #735DA5, note: 'เป็นเวชระเบียนหลักของการมารับบริการแต่ละครั้ง ทั้ง Walk-in และ Appointment รวมข้อมูลรับเรื่องและ Triage หนึ่งชุด'] {
   visit_id bigint [pk, increment, not null, note: 'รหัสการเข้ารับบริการ']
   branch_id bigint [not null, note: 'รหัสสาขา อ้างอิง branches.branch_id']
   pet_id bigint [not null, note: 'รหัสสัตว์เลี้ยง อ้างอิง pets.pet_id']
@@ -121,7 +121,7 @@ Table visits [note: 'เป็นเวชระเบียนหลักข�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่สร้าง Visit']
 }
 
-Table visit_queues [note: 'เก็บลำดับคิวของ Visit แยกจากตารางทำงานของหมอ'] {
+Table visit_queues [headercolor: #735DA5, note: 'เก็บลำดับคิวของ Visit แยกจากตารางทำงานของหมอ'] {
   visit_queue_id bigint [pk, increment, not null, note: 'รหัสคิว']
   visit_id bigint [not null, unique, note: 'รหัส Visit อ้างอิง visits.visit_id']
   assigned_doctor_id bigint [note: 'รหัสหมอที่จัดไว้ในคิว อ้างอิง doctors.doctor_id; เว้นว่างได้ก่อนจัดหมอ']
@@ -133,7 +133,7 @@ Table visit_queues [note: 'เก็บลำดับคิวของ Visit �
   status varchar(30) [not null, default: 'waiting', note: 'สถานะ เช่น waiting, called, in_service, completed หรือ skipped']
 }
 
-Table products [note: 'Master รายการที่ขายหรือจ่ายจริง รวมยา วัคซีน และสินค้าอื่นไว้ในตารางเดียว พร้อมประเภทสินค้าในแต่ละรายการ'] {
+Table products [headercolor: #4F7D68, note: 'Master รายการที่ขายหรือจ่ายจริง รวมยา วัคซีน และสินค้าอื่นไว้ในตารางเดียว พร้อมประเภทสินค้าในแต่ละรายการ'] {
   product_id bigint [pk, increment, not null, note: 'รหัสสินค้า']
   product_type varchar(30) [not null, note: 'ประเภทสินค้า — Allowed values: MEDICINE, VACCINE, MEDICAL_SUPPLY, PET_PRODUCT, OTHER']
   sku varchar(50) [not null, unique, note: 'รหัส SKU ที่ใช้ขายและจัดสต๊อก']
@@ -148,14 +148,14 @@ Table products [note: 'Master รายการที่ขายหรือ�
   is_active boolean [not null, default: true, note: 'สถานะการใช้งาน']
 }
 
-Table prescriptions [note: 'เก็บส่วนหัวใบสั่งยาของ Visit โดยใช้หมอผู้รักษาจาก Visit เป็นผู้สั่งยา'] {
+Table prescriptions [headercolor: #D46F5C, note: 'เก็บส่วนหัวใบสั่งยาของ Visit โดยใช้หมอผู้รักษาจาก Visit เป็นผู้สั่งยา'] {
   prescription_id bigint [pk, increment, not null, note: 'รหัสใบสั่งยา']
   visit_id bigint [not null, note: 'รหัส Visit อ้างอิง visits.visit_id; หมอผู้สั่งคือ visits.treating_doctor_id']
   prescribed_at timestamp [not null, note: 'วันและเวลาที่ออกใบสั่งยา']
   notes text [note: 'คำแนะนำโดยรวมของใบสั่งยา']
 }
 
-Table prescription_items [note: 'เก็บยาและรายละเอียดการใช้ยารายรายการในส่วนการรักษา'] {
+Table prescription_items [headercolor: #D46F5C, note: 'เก็บยาและรายละเอียดการใช้ยารายรายการในส่วนการรักษา'] {
   prescription_item_id bigint [pk, increment, not null, note: 'รหัสรายการยา']
   prescription_id bigint [not null, note: 'รหัสใบสั่งยา อ้างอิง prescriptions.prescription_id']
   product_id bigint [not null, note: 'รหัสยา อ้างอิง products.product_id']
@@ -168,7 +168,7 @@ Table prescription_items [note: 'เก็บยาและรายละเ�
   instructions text [note: 'วิธีใช้และคำแนะนำเพิ่มเติม']
 }
 
-Table vaccinations [note: 'เก็บการให้วัคซีนจริง รวมล็อต ผู้ให้ และกำหนดครั้งถัดไป'] {
+Table vaccinations [headercolor: #D46F5C, note: 'เก็บการให้วัคซีนจริง รวมล็อต ผู้ให้ และกำหนดครั้งถัดไป'] {
   vaccination_id bigint [pk, increment, not null, note: 'รหัสรายการฉีดวัคซีน']
   visit_id bigint [not null, note: 'รหัส Visit อ้างอิง visits.visit_id; สัตว์เลี้ยงหาได้จาก Visit']
   product_id bigint [not null, note: 'รหัสวัคซีน อ้างอิง products.product_id']
@@ -179,7 +179,7 @@ Table vaccinations [note: 'เก็บการให้วัคซีนจ�
   notes text [note: 'หมายเหตุหรืออาการหลังได้รับวัคซีน']
 }
 
-Table invoices [note: 'เก็บ Invoice แยกเป็นธุรกรรมแต่ละใบ พร้อมยอดและสถานะ'] {
+Table invoices [headercolor: #355070, note: 'เก็บ Invoice แยกเป็นธุรกรรมแต่ละใบ พร้อมยอดและสถานะ'] {
   invoice_id bigint [pk, increment, not null, note: 'รหัสใบแจ้งหนี้']
   branch_id bigint [not null, note: 'รหัสสาขา อ้างอิง branches.branch_id']
   customer_id bigint [not null, note: 'รหัสลูกค้า อ้างอิง customers.customer_id']
@@ -194,7 +194,7 @@ Table invoices [note: 'เก็บ Invoice แยกเป็นธุรกร
   status varchar(30) [not null, default: 'unpaid', note: 'สถานะ unpaid, partial, paid หรือ void']
 }
 
-Table invoice_items [note: 'เก็บรายการสินค้าและบริการรายบรรทัดเพื่อแยก transaction และ accounting'] {
+Table invoice_items [headercolor: #355070, note: 'เก็บรายการสินค้าและบริการรายบรรทัดเพื่อแยก transaction และ accounting'] {
   invoice_item_id bigint [pk, increment, not null, note: 'รหัสรายการ Invoice']
   invoice_id bigint [not null, note: 'รหัส Invoice อ้างอิง invoices.invoice_id']
   product_id bigint [note: 'รหัสสินค้า อ้างอิง products.product_id']
@@ -205,7 +205,7 @@ Table invoice_items [note: 'เก็บรายการสินค้าแ�
   total_amount decimal(12,2) [not null, note: 'ยอดสุทธิของรายการ']
 }
 
-Table payments [note: 'เก็บรายการรับชำระของ Invoice พร้อมข้อมูลใบเสร็จหนึ่งชุดต่อ Payment'] {
+Table payments [headercolor: #355070, note: 'เก็บรายการรับชำระของ Invoice พร้อมข้อมูลใบเสร็จหนึ่งชุดต่อ Payment'] {
   payment_id bigint [pk, increment, not null, note: 'รหัสการชำระเงิน']
   invoice_id bigint [not null, note: 'รหัส Invoice อ้างอิง invoices.invoice_id']
   paid_at timestamp [not null, note: 'วันและเวลาที่รับชำระ']
@@ -216,6 +216,43 @@ Table payments [note: 'เก็บรายการรับชำระขอ
   receipt_no varchar(50) [unique, note: 'เลขที่ใบเสร็จรับเงินของ Payment นี้']
   receipt_issued_at timestamp [note: 'วันและเวลาที่ออกใบเสร็จ']
   receipt_status varchar(30) [note: 'สถานะใบเสร็จ เช่น issued หรือ void; เว้นว่างเมื่อยังไม่ออกใบเสร็จ']
+}
+
+/* Business-domain groups and visual legend */
+
+TableGroup organization_and_workforce [color: #287D7A, note: 'สาขา บุคลากร และตารางปฏิบัติงาน'] {
+  branches
+  employees
+  doctors
+  nurses
+  doctor_schedules
+}
+
+TableGroup customer_and_pet [color: #4E89AE, note: 'ทะเบียนลูกค้าและสัตว์เลี้ยง'] {
+  customers
+  pets
+}
+
+TableGroup service_operations [color: #735DA5, note: 'การนัดหมาย การเข้ารับบริการ และคิว'] {
+  appointments
+  visits
+  visit_queues
+}
+
+TableGroup clinical_care [color: #D46F5C, note: 'ใบสั่งยา รายการยา และประวัติวัคซีน'] {
+  prescriptions
+  prescription_items
+  vaccinations
+}
+
+TableGroup product_master [color: #4F7D68, note: 'Master ยา วัคซีน เวชภัณฑ์ และสินค้า'] {
+  products
+}
+
+TableGroup billing_and_payment [color: #355070, note: 'Invoice รายการคิดเงิน การรับชำระ และใบเสร็จ'] {
+  invoices
+  invoice_items
+  payments
 }
 
 /* Relationships */
