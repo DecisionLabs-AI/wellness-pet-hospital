@@ -7,9 +7,10 @@ infrastructure definitions, and delivery documents versioned together.
 ## Data model
 
 - PostgreSQL relational OLTP model
-- 17 tables and 29 relationships
+- 19 tables and 32 relationships
 - Visit-centered workflow supporting walk-in and appointment services
-- Separate doctor schedules, queues, triage, prescriptions, vaccinations, invoices, and payments
+- Role-based employees with separate doctor schedules, queues, triage, prescriptions, vaccinations, invoices, and payments
+- Normalized species, breeds, and reusable pet allergy records
 - Product master combines medicines, vaccines, medical supplies, and pet products using `product_type`
 - Scalar fields only; no semi-structured JSON data
 
@@ -56,4 +57,4 @@ The canonical presentation copy is also stored at `docs/presentation/index.html`
 
 Production presentation:
 
-https://wellness-pet-hospital-slides-kanpiromnida-7976s-projects.vercel.app
+https://wellness-pet-hospital-slides.vercel.app

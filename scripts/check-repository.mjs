@@ -29,7 +29,7 @@ const dbml = await readFile("database/Wellness_Pet_Hospital.dbml", "utf8");
 const tableCount = [...dbml.matchAll(/^Table\s+/gm)].length;
 const refCount = [...dbml.matchAll(/^Ref:/gm)].length;
 
-if (tableCount !== 17 || refCount !== 29) {
+if (tableCount !== 19 || refCount !== 32) {
   throw new Error(`Unexpected DBML shape: ${tableCount} tables, ${refCount} refs`);
 }
 
