@@ -46,14 +46,6 @@ Table breeds [note: 'Master สายพันธุ์ซึ่งสังก�
   is_active boolean [not null, default: true, note: 'สถานะการใช้งาน']
 }
 
-Table allergies [note: 'Master รายการสาร อาหาร หรือยาที่อาจก่อให้เกิดอาการแพ้'] {
-  allergy_id bigint [pk, increment, not null, note: 'รหัสสารก่อภูมิแพ้']
-  allergy_code varchar(50) [not null, unique, note: 'รหัสสารก่อภูมิแพ้']
-  name varchar(150) [not null, unique, note: 'ชื่อสาร อาหาร หรือยาที่แพ้']
-  description text [note: 'รายละเอียดเพิ่มเติม']
-  is_active boolean [not null, default: true, note: 'สถานะการใช้งาน']
-}
-
 Table pets [note: 'เก็บข้อมูลประจำตัวสัตว์เลี้ยง โดยอ้างอิงชนิดและสายพันธุ์จาก Master'] {
   pet_id bigint [pk, increment, not null, note: 'รหัสสัตว์เลี้ยง']
   customer_id bigint [not null, note: 'รหัสเจ้าของ อ้างอิง customers.customer_id']
@@ -68,10 +60,10 @@ Table pets [note: 'เก็บข้อมูลประจำตัวสั�
   created_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่ลงทะเบียน']
 }
 
-Table pet_allergies [note: 'เชื่อมสัตว์เลี้ยงกับรายการสารก่อภูมิแพ้ เพื่อรองรับสัตว์หนึ่งตัวแพ้ได้หลายรายการ'] {
+Table pet_allergies [note: 'เก็บรายการแพ้ของสัตว์เลี้ยง โดยสัตว์หนึ่งตัวมีข้อมูลการแพ้ได้หลายรายการ'] {
   pet_allergy_id bigint [pk, increment, not null, note: 'รหัสประวัติการแพ้']
   pet_id bigint [not null, note: 'รหัสสัตว์เลี้ยง อ้างอิง pets.pet_id']
-  allergy_id bigint [not null, note: 'รหัสสารก่อภูมิแพ้ อ้างอิง allergies.allergy_id']
+  allergy_name varchar(150) [not null, note: 'ชื่อสาร อาหาร หรือยาที่สัตว์เลี้ยงแพ้']
   reaction text [note: 'อาการที่เคยพบเมื่อเกิดการแพ้']
   severity varchar(20) [note: 'ระดับความรุนแรง เช่น mild, moderate หรือ severe']
   noted_at timestamp [not null, default: `now()`, note: 'วันและเวลาที่บันทึกข้อมูลการแพ้']
@@ -248,7 +240,6 @@ Ref: pets.customer_id > customers.customer_id
 Ref: pets.species_id > species.species_id
 Ref: pets.breed_id > breeds.breed_id
 Ref: pet_allergies.pet_id > pets.pet_id
-Ref: pet_allergies.allergy_id > allergies.allergy_id
 Ref: employees.branch_id > branches.branch_id
 Ref: doctor_schedules.doctor_id > employees.employee_id
 Ref: doctor_schedules.branch_id > branches.branch_id

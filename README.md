@@ -7,10 +7,10 @@ infrastructure definitions, and delivery documents versioned together.
 ## Data model
 
 - PostgreSQL relational OLTP model
-- 19 tables and 32 relationships
+- 18 tables and 31 relationships
 - Visit-centered workflow supporting walk-in and appointment services
 - Role-based employees with separate doctor schedules, queues, triage, prescriptions, vaccinations, invoices, and payments
-- Normalized species, breeds, and reusable pet allergy records
+- Normalized species and breeds, with multiple allergy records stored per pet
 - Product master combines medicines, vaccines, medical supplies, and pet products using `product_type`
 - Scalar fields only; no semi-structured JSON data
 
