@@ -41,9 +41,15 @@ Table species [note: 'Master ชนิดสัตว์ที่โรงพย
 
 Table breeds [note: 'Master สายพันธุ์ซึ่งสังกัดชนิดสัตว์'] {
   breed_id bigint [pk, increment, not null, note: 'รหัสสายพันธุ์']
+  breed_code varchar(30) [not null, note: 'รหัสสายพันธุ์สำหรับใช้งานในระบบ เช่น GOLDEN_RETRIEVER, PERSIAN หรือ MIXED']
   species_id bigint [not null, note: 'รหัสชนิดสัตว์ อ้างอิง species.species_id']
   name varchar(100) [not null, note: 'ชื่อสายพันธุ์ เช่น โกลเด้นรีทรีฟเวอร์ หรือเปอร์เซีย']
   is_active boolean [not null, default: true, note: 'สถานะการใช้งาน']
+
+  indexes {
+    (species_id, breed_code) [unique]
+    (species_id, name) [unique]
+  }
 }
 
 Table pets [note: 'เก็บข้อมูลประจำตัวสัตว์เลี้ยง โดยอ้างอิงชนิดและสายพันธุ์จาก Master'] {
@@ -51,6 +57,7 @@ Table pets [note: 'เก็บข้อมูลประจำตัวสั�
   customer_id bigint [not null, note: 'รหัสเจ้าของ อ้างอิง customers.customer_id']
   species_id bigint [not null, note: 'รหัสชนิดสัตว์ อ้างอิง species.species_id']
   breed_id bigint [note: 'รหัสสายพันธุ์ อ้างอิง breeds.breed_id']
+  mixed_breed_detail varchar(255) [note: 'รายละเอียดส่วนผสมของสายพันธุ์เมื่อเลือก breed_code = MIXED เช่น Golden Retriever × Poodle']
   name varchar(100) [not null, note: 'ชื่อสัตว์เลี้ยง']
   sex varchar(20) [note: 'เพศ เช่น male, female หรือ unknown']
   birth_date date [note: 'วันเกิดจริงหรือโดยประมาณ']
