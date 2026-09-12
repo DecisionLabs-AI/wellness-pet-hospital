@@ -1,0 +1,20 @@
+{
+  "entity": "customers",
+  "allow_extra_columns": false,
+  "primary_key": ["customer_id"],
+  "columns": {
+    "customer_id": { "type": "integer", "required": true },
+    "first_name": { "type": "string", "required": true, "max_length": 100 },
+    "last_name": { "type": "string", "required": false, "max_length": 100 },
+    "phone": { "type": "string", "required": true, "max_length": 30 },
+    "email": { "type": "string", "required": false, "max_length": 150 },
+    "address_line1": { "type": "string", "required": true, "max_length": 200 },
+    "address_line2": { "type": "string", "required": false, "max_length": 200 },
+    "subdistrict": { "type": "string", "required": false, "max_length": 100 },
+    "district": { "type": "string", "required": false, "max_length": 100 },
+    "province": { "type": "string", "required": true, "max_length": 100 },
+    "postal_code": { "type": "string", "required": false, "max_length": 10 },
+    "country_code": { "type": "string", "required": true, "max_length": 2 },
+    "created_at": { "type": "timestamp", "required": true }
+  }
+}
