@@ -17,10 +17,10 @@ import json
 import logging
 import os
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
-from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from google.api_core.exceptions import Conflict
 from google.cloud import bigquery, storage
@@ -36,7 +36,18 @@ LOGGER = logging.getLogger("wph-data-loader")
 def main() -> None:
     project_id = os.getenv("GCP_PROJECT_ID")
     bucket_name = _required_env("GCS_BUCKET")
-    source_object = _required_env("SOURCE_OBJECT")
+    source_prefix = os.getenv("SOURCE_PREFIX", "raw/wellness_pet")
+    entity = os.getenv("ENTITY", "customers")
+    business_timezone = os.getenv("BUSINESS_TIMEZONE", "Asia/Bangkok")
+    load_date = _resolve_load_date(
+        override=os.getenv("LOAD_DATE"),
+        timezone_name=business_timezone,
+    )
+    source_object = _build_source_object(
+        source_prefix=source_prefix,
+        load_date=load_date,
+        entity=entity,
+    )
     raw_dataset = os.getenv("BQ_RAW_DATASET", "raw_wph")
     bq_location = os.getenv("BQ_LOCATION", "asia-southeast3")
     control_table = os.getenv(
@@ -48,7 +59,6 @@ def main() -> None:
     storage_client = storage.Client(project=project_id)
     bigquery_client = bigquery.Client(project=project_id)
     project_id = bigquery_client.project
-    entity = Path(source_object).stem
     source_uri = f"gs://{bucket_name}/{source_object}"
     target_table = f"{project_id}.{raw_dataset}.{entity}"
     control = IngestionControl(
@@ -57,6 +67,12 @@ def main() -> None:
     )
 
     bucket = storage_client.bucket(bucket_name)
+    LOGGER.info(
+        "Resolved T-1 source: timezone=%s load_date=%s object=%s",
+        business_timezone,
+        load_date,
+        source_object,
+    )
     source_blob = bucket.blob(source_object)
     source_blob.reload()
     if source_blob.generation is None:
@@ -243,6 +259,49 @@ def _required_env(name: str) -> str:
     if not value:
         raise RuntimeError(f"Missing required environment variable: {name}")
     return value
+
+
+def _resolve_load_date(
+    override: str | None,
+    timezone_name: str,
+    now: datetime | None = None,
+) -> date:
+    """Return an explicit backfill date or yesterday in the business timezone."""
+    if override:
+        try:
+            return date.fromisoformat(override)
+        except ValueError as error:
+            raise RuntimeError("LOAD_DATE must use YYYY-MM-DD") from error
+
+    try:
+        business_tz = ZoneInfo(timezone_name)
+    except ZoneInfoNotFoundError as error:
+        raise RuntimeError(
+            f"Unknown BUSINESS_TIMEZONE: {timezone_name}"
+        ) from error
+
+    current_time = now or datetime.now(timezone.utc)
+    if current_time.tzinfo is None:
+        raise RuntimeError("now must be timezone-aware")
+    return current_time.astimezone(business_tz).date() - timedelta(days=1)
+
+
+def _build_source_object(
+    source_prefix: str,
+    load_date: date,
+    entity: str,
+) -> str:
+    """Build the daily source path for one entity."""
+    normalized_prefix = source_prefix.strip("/")
+    normalized_entity = entity.strip()
+    if not normalized_prefix:
+        raise RuntimeError("SOURCE_PREFIX must not be empty")
+    if not re.fullmatch(r"[A-Za-z0-9_]+", normalized_entity):
+        raise RuntimeError("ENTITY may contain only letters, numbers, and underscores")
+    return (
+        f"{normalized_prefix}/load_date={load_date.isoformat()}/"
+        f"{normalized_entity}.csv"
+    )
 
 
 def _build_idempotency_ids(entity: str, source_file: str) -> tuple[str, str]:
