@@ -1,0 +1,20 @@
+{
+  "entity": "products",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["product_id"],
+  "columns": {
+    "product_id": { "type": "integer", "required": true },
+    "product_type": { "type": "string", "required": true, "max_length": 30 },
+    "sku": { "type": "string", "required": true, "max_length": 50 },
+    "name": { "type": "string", "required": true, "max_length": 200 },
+    "generic_name": { "type": "string", "required": false, "max_length": 200 },
+    "active_ingredient": { "type": "string", "required": false, "max_length": 255 },
+    "strength": { "type": "string", "required": false, "max_length": 100 },
+    "dosage_form": { "type": "string", "required": false, "max_length": 100 },
+    "pack_size": { "type": "string", "required": false, "max_length": 100 },
+    "unit": { "type": "string", "required": true, "max_length": 30 },
+    "selling_price": { "type": "decimal", "required": true },
+    "is_active": { "type": "boolean", "required": true }
+  }
+}

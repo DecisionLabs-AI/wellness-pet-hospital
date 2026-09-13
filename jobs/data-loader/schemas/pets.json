@@ -1,0 +1,20 @@
+{
+  "entity": "pets",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["pet_id"],
+  "columns": {
+    "pet_id": { "type": "integer", "required": true },
+    "customer_id": { "type": "integer", "required": true },
+    "species_id": { "type": "integer", "required": true },
+    "breed_id": { "type": "integer", "required": false },
+    "mixed_breed_detail": { "type": "string", "required": false, "max_length": 255 },
+    "name": { "type": "string", "required": true, "max_length": 100 },
+    "sex": { "type": "string", "required": false, "max_length": 20 },
+    "birth_date": { "type": "date", "required": false },
+    "color": { "type": "string", "required": false, "max_length": 100 },
+    "microchip_no": { "type": "string", "required": false, "max_length": 100 },
+    "is_active": { "type": "boolean", "required": true },
+    "created_at": { "type": "timestamp", "required": true }
+  }
+}

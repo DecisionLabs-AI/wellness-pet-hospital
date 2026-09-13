@@ -121,6 +121,10 @@ Table visits [note: 'เป็นเวชระเบียนหลักข�
   appointment_id bigint [note: 'รหัสนัดหมายต้นทาง อ้างอิง appointments.appointment_id; ต้องมีเมื่อเป็น appointment']
   treating_doctor_id bigint [note: 'รหัสบุคลากรที่เป็นสัตวแพทย์ผู้รักษาครั้งนี้ อ้างอิง employees.employee_id; กำหนดหลัง Triage ได้']
   triage_nurse_id bigint [note: 'รหัสบุคลากรที่เป็นพยาบาลผู้รับเรื่องและทำ Triage อ้างอิง employees.employee_id']
+  brought_by_customer_id bigint [note: 'รหัสลูกค้าที่พาสัตว์มารับบริการ อ้างอิง customers.customer_id; เว้นว่างได้เมื่อผู้พามายังไม่ได้ลงทะเบียน']
+  brought_by_name varchar(200) [not null, note: 'ชื่อผู้พาสัตว์มาแบบ Snapshot ณ วันที่รับบริการ']
+  brought_by_phone varchar(30) [note: 'หมายเลขโทรศัพท์ของผู้พาสัตว์มา ณ วันที่รับบริการ']
+  brought_by_relationship varchar(30) [note: 'ความสัมพันธ์ของผู้พามากับสัตว์ ณ วันที่รับบริการ เช่น OWNER, FATHER, MOTHER, CAREGIVER หรือ OTHER']
   visit_type varchar(20) [not null, note: 'ประเภทการมา: walk_in หรือ appointment']
   check_in_at timestamp [not null, note: 'วันและเวลาเช็กอิน']
   triaged_at timestamp [note: 'วันและเวลาที่ทำ Triage']
@@ -203,7 +207,8 @@ Table vaccinations [note: 'เก็บการให้วัคซีนจ�
 Table invoices [note: 'เก็บ Invoice แยกเป็นธุรกรรมแต่ละใบ พร้อมยอดและสถานะ'] {
   invoice_id bigint [pk, increment, not null, note: 'รหัสใบแจ้งหนี้']
   branch_id bigint [not null, note: 'รหัสสาขา อ้างอิง branches.branch_id']
-  customer_id bigint [not null, note: 'รหัสลูกค้า อ้างอิง customers.customer_id']
+  bill_to_customer_id bigint [not null, note: 'รหัสลูกค้าผู้รับใบแจ้งหนี้ อ้างอิง customers.customer_id']
+  bill_to_name varchar(200) [not null, note: 'ชื่อผู้รับใบแจ้งหนี้แบบ Snapshot ณ เวลาออกเอกสาร']
   pet_id bigint [note: 'รหัสสัตว์เลี้ยง อ้างอิง pets.pet_id; เว้นว่างได้สำหรับการขายที่ไม่ผูกกับสัตว์']
   visit_id bigint [note: 'รหัส Visit อ้างอิง visits.visit_id; เว้นว่างได้สำหรับการขายหน้าร้าน']
   invoice_no varchar(50) [not null, unique, note: 'เลขที่ใบแจ้งหนี้']
@@ -230,6 +235,8 @@ Table invoice_items [note: 'เก็บรายการสินค้าแ�
 Table payments [note: 'เก็บรายการรับชำระของ Invoice พร้อมข้อมูลใบเสร็จหนึ่งชุดต่อ Payment'] {
   payment_id bigint [pk, increment, not null, note: 'รหัสการชำระเงิน']
   invoice_id bigint [not null, note: 'รหัส Invoice อ้างอิง invoices.invoice_id']
+  paid_by_customer_id bigint [note: 'รหัสลูกค้าที่เป็นผู้ชำระเงินจริง อ้างอิง customers.customer_id; เว้นว่างได้เมื่อผู้จ่ายยังไม่ได้ลงทะเบียน']
+  payer_name varchar(200) [not null, note: 'ชื่อผู้ชำระเงินจริงแบบ Snapshot ณ เวลารับชำระ']
   paid_at timestamp [not null, note: 'วันและเวลาที่รับชำระ']
   amount decimal(12,2) [not null, note: 'จำนวนเงินที่ชำระ']
   payment_method varchar(30) [not null, note: 'ช่องทาง cash, card, transfer หรือ qr']
@@ -258,6 +265,7 @@ Ref: visits.pet_id > pets.pet_id
 Ref: visits.appointment_id > appointments.appointment_id
 Ref: visits.treating_doctor_id > employees.employee_id
 Ref: visits.triage_nurse_id > employees.employee_id
+Ref: visits.brought_by_customer_id > customers.customer_id
 Ref: visit_queues.visit_id > visits.visit_id
 Ref: visit_queues.assigned_doctor_id > employees.employee_id
 Ref: prescriptions.visit_id > visits.visit_id
@@ -267,9 +275,10 @@ Ref: vaccinations.visit_id > visits.visit_id
 Ref: vaccinations.product_id > products.product_id
 Ref: vaccinations.administered_by_employee_id > employees.employee_id
 Ref: invoices.branch_id > branches.branch_id
-Ref: invoices.customer_id > customers.customer_id
+Ref: invoices.bill_to_customer_id > customers.customer_id
 Ref: invoices.pet_id > pets.pet_id
 Ref: invoices.visit_id > visits.visit_id
 Ref: invoice_items.invoice_id > invoices.invoice_id
 Ref: invoice_items.product_id > products.product_id
 Ref: payments.invoice_id > invoices.invoice_id
+Ref: payments.paid_by_customer_id > customers.customer_id

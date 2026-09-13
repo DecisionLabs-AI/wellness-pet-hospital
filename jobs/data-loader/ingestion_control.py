@@ -53,20 +53,18 @@ class IngestionControl:
             or f"{self.client.project}.control_wph.pipeline_run_logs"
         )
 
-    def was_processed(self, source_entity: str, source_file: str) -> bool:
-        """Return True when the exact entity/file was already accepted."""
+    def was_processed(self, batch_id: str) -> bool:
+        """Return True when this deterministic pipeline batch was accepted."""
         query = f"""
             SELECT 1
             FROM `{self.table_id}`
-            WHERE source_entity = @source_entity
-              AND source_file = @source_file
+            WHERE batch_id = @batch_id
               AND execution_status IN ('SUCCESS', 'PARTIAL_SUCCESS')
             LIMIT 1
         """
         job_config = bigquery.QueryJobConfig(
             query_parameters=[
-                bigquery.ScalarQueryParameter("source_entity", "STRING", source_entity),
-                bigquery.ScalarQueryParameter("source_file", "STRING", source_file),
+                bigquery.ScalarQueryParameter("batch_id", "STRING", batch_id),
             ]
         )
         return next(iter(self.client.query(query, job_config=job_config).result()), None) is not None
@@ -115,7 +113,12 @@ class IngestionControl:
         self.client.query(query, job_config=job_config).result()
         return context
 
-    def complete_run(self, context: RunContext, counts: RunCounts) -> str:
+    def complete_run(
+        self,
+        context: RunContext,
+        counts: RunCounts,
+        quarantine_uri: str | None = None,
+    ) -> str:
         """Reconcile counts, update the log row, and return execution status."""
         # Duplicate records are quarantined, so duplicate_record_count is a
         # diagnostic subset of quarantine_record_count and is not subtracted twice.
@@ -146,6 +149,7 @@ class IngestionControl:
                 "reconciliation_status": reconciliation_status,
                 "execution_status": execution_status,
                 "resolution_status": resolution_status,
+                "quarantine_uri": quarantine_uri,
                 "ended_at": _utc_now(),
             },
         )

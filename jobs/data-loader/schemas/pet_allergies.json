@@ -1,0 +1,15 @@
+{
+  "entity": "pet_allergies",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["pet_allergy_id"],
+  "columns": {
+    "pet_allergy_id": { "type": "integer", "required": true },
+    "pet_id": { "type": "integer", "required": true },
+    "allergy_name": { "type": "string", "required": true, "max_length": 150 },
+    "reaction": { "type": "string", "required": false },
+    "severity": { "type": "string", "required": false, "max_length": 20 },
+    "noted_at": { "type": "timestamp", "required": true },
+    "is_active": { "type": "boolean", "required": true }
+  }
+}

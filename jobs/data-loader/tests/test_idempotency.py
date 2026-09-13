@@ -1,54 +1,65 @@
-"""Repeatable checks for source-generation idempotency."""
+"""Repeatable checks for raw-to-core idempotency and Parquet output."""
 
 import sys
 from pathlib import Path
 
-from google.api_core.exceptions import Conflict
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(
+    0,
+    "/app" if Path("/app/main.py").is_file() else str(Path(__file__).resolve().parents[1]),
+)
 
-from main import _build_idempotency_ids, _load_bigquery
+from main import _build_batch_id, _should_skip_source, _write_core_parquet
 
 
 source_v1 = "gs://wellness-pet-data-dev/raw/customers.csv#1001"
 source_v2 = "gs://wellness-pet-data-dev/raw/customers.csv#1002"
 
-batch_v1, job_v1 = _build_idempotency_ids("customers", source_v1)
-assert (batch_v1, job_v1) == _build_idempotency_ids("customers", source_v1)
-assert (batch_v1, job_v1) != _build_idempotency_ids("customers", source_v2)
+batch_v1 = _build_batch_id("raw_to_core_v1", "customers", source_v1)
+assert batch_v1 == _build_batch_id("raw_to_core_v1", "customers", source_v1)
+assert batch_v1 != _build_batch_id("raw_to_core_v1", "customers", source_v2)
+assert batch_v1 != _build_batch_id("another-stage", "customers", source_v1)
+
+assert _should_skip_source(already_processed=True, core_exists=True)
+assert not _should_skip_source(already_processed=True, core_exists=False)
+assert not _should_skip_source(already_processed=False, core_exists=True)
+assert not _should_skip_source(already_processed=False, core_exists=False)
 
 
-class FakeJob:
-    output_rows = 2
-
-    def result(self):
-        return self
-
-
-class ExistingJobClient:
+class FakeBlob:
     def __init__(self):
-        self.existing_job = FakeJob()
-        self.requested_job_id = None
+        self.payload = None
+        self.content_type = None
 
-    def load_table_from_json(self, *args, **kwargs):
-        self.requested_job_id = kwargs["job_id"]
-        raise Conflict("job already exists")
-
-    def get_job(self, job_id, location):
-        assert job_id == self.requested_job_id
-        assert location == "asia-southeast3"
-        return self.existing_job
+    def upload_from_string(self, payload, content_type):
+        self.payload = payload
+        self.content_type = content_type
 
 
-client = ExistingJobClient()
-loaded = _load_bigquery(
-    client=client,
-    target_table="gcp-dp-core.raw_wph.customers",
+class FakeBucket:
+    def __init__(self):
+        self.output_blob = FakeBlob()
+
+    def blob(self, object_name):
+        assert object_name.endswith("customers.parquet")
+        return self.output_blob
+
+
+bucket = FakeBucket()
+written = _write_core_parquet(
+    bucket=bucket,
+    core_object="core/wellness_pet/load_date=2026-09-12/customers.parquet",
     rows=[{"customer_id": 1}, {"customer_id": 2}],
-    job_id=job_v1,
-    location="asia-southeast3",
 )
-assert loaded == 2
+assert written == 2
+assert bucket.output_blob.content_type == "application/vnd.apache.parquet"
+table = pq.read_table(pa.BufferReader(bucket.output_blob.payload))
+assert table.column("customer_id").to_pylist() == [1, 2]
 
-print("Idempotency test passed: stable IDs and existing load job reuse")
+print(
+    "Idempotency test passed: stable IDs, missing-output repair, "
+    "and typed Parquet output"
+)

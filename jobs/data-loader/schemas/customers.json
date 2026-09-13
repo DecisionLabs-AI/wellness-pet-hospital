@@ -1,5 +1,6 @@
 {
   "entity": "customers",
+  "schema_version": "v1",
   "allow_extra_columns": false,
   "primary_key": ["customer_id"],
   "columns": {

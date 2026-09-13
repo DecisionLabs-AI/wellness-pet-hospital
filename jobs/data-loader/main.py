@@ -1,11 +1,12 @@
-"""Cloud Run ingestion flow.
+"""Cloud Run raw-to-core flow.
 
-1. Read one CSV source file from Cloud Storage.
-2. Skip files already accepted by ingestion control.
-3. Validate records and add ingestion metadata.
-4. Write invalid records to Cloud Storage quarantine.
-5. Load valid records into the matching BigQuery Raw table.
-6. Reconcile counts and record the execution result.
+1. Resolve the T-1 source folder in Cloud Storage.
+2. Read every configured CSV entity from the Raw zone.
+3. Skip object generations already accepted for this pipeline stage.
+4. Validate records and add processing metadata.
+5. Write invalid records to Cloud Storage quarantine.
+6. Write valid typed records as Parquet in the Core zone.
+7. Reconcile counts and record each entity result in BigQuery control metadata.
 """
 
 from __future__ import annotations
@@ -18,12 +19,13 @@ import logging
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal
+from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from google.api_core.exceptions import Conflict
 from google.cloud import bigquery, storage
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from ingestion_control import IngestionControl, RunContext, RunCounts
 from validator import load_schema, validate_headers, validate_rows
@@ -37,53 +39,101 @@ def main() -> None:
     project_id = os.getenv("GCP_PROJECT_ID")
     bucket_name = _required_env("GCS_BUCKET")
     source_prefix = os.getenv("SOURCE_PREFIX", "raw/wellness_pet")
-    entity = os.getenv("ENTITY", "customers")
+    core_prefix = os.getenv("CORE_PREFIX", "core/wellness_pet")
+    entities = _resolve_entities(
+        configured_entities=os.getenv("ENTITIES"),
+        legacy_entity=os.getenv("ENTITY"),
+    )
     business_timezone = os.getenv("BUSINESS_TIMEZONE", "Asia/Bangkok")
     load_date = _resolve_load_date(
         override=os.getenv("LOAD_DATE"),
         timezone_name=business_timezone,
     )
+    control_table = os.getenv(
+        "BQ_CONTROL_TABLE",
+        "control_wph.pipeline_run_logs",
+    )
+    pipeline_stage = os.getenv("PIPELINE_STAGE", "raw_to_core_v1")
+    job_name = os.getenv("JOB_NAME", "wph-raw-to-core-v1")
+
+    storage_client = storage.Client(project=project_id)
+    bigquery_client = bigquery.Client(project=project_id)
+    project_id = bigquery_client.project
+    control = IngestionControl(
+        client=bigquery_client,
+        table_id=f"{project_id}.{control_table}",
+    )
+    bucket = storage_client.bucket(bucket_name)
+
+    LOGGER.info(
+        "Resolved raw-to-core batch: timezone=%s load_date=%s entities=%s",
+        business_timezone,
+        load_date,
+        ",".join(entities),
+    )
+
+    failures: list[str] = []
+    for entity in entities:
+        try:
+            _process_entity(
+                bucket=bucket,
+                control=control,
+                job_name=job_name,
+                pipeline_stage=pipeline_stage,
+                entity=entity,
+                source_prefix=source_prefix,
+                core_prefix=core_prefix,
+                load_date=load_date,
+            )
+        except Exception:
+            failures.append(entity)
+
+    if failures:
+        raise RuntimeError(
+            "Raw-to-core failed for entities: " + ", ".join(failures)
+        )
+
+
+def _process_entity(
+    bucket: storage.Bucket,
+    control: IngestionControl,
+    job_name: str,
+    pipeline_stage: str,
+    entity: str,
+    source_prefix: str,
+    core_prefix: str,
+    load_date: date,
+) -> None:
     source_object = _build_source_object(
         source_prefix=source_prefix,
         load_date=load_date,
         entity=entity,
     )
-    raw_dataset = os.getenv("BQ_RAW_DATASET", "raw_wph")
-    bq_location = os.getenv("BQ_LOCATION", "asia-southeast3")
-    control_table = os.getenv(
-        "BQ_CONTROL_TABLE",
-        "control_wph.pipeline_run_logs",
-    )
-    job_name = os.getenv("JOB_NAME", "wph-data-loader")
-
-    storage_client = storage.Client(project=project_id)
-    bigquery_client = bigquery.Client(project=project_id)
-    project_id = bigquery_client.project
-    source_uri = f"gs://{bucket_name}/{source_object}"
-    target_table = f"{project_id}.{raw_dataset}.{entity}"
-    control = IngestionControl(
-        client=bigquery_client,
-        table_id=f"{project_id}.{control_table}",
-    )
-
-    bucket = storage_client.bucket(bucket_name)
-    LOGGER.info(
-        "Resolved T-1 source: timezone=%s load_date=%s object=%s",
-        business_timezone,
-        load_date,
-        source_object,
-    )
+    source_uri = f"gs://{bucket.name}/{source_object}"
     source_blob = bucket.blob(source_object)
     source_blob.reload()
     if source_blob.generation is None:
         raise RuntimeError(f"Missing GCS generation for {source_uri}")
 
     source_file = f"{source_uri}#{source_blob.generation}"
-    batch_id, load_job_id = _build_idempotency_ids(entity, source_file)
+    batch_id = _build_batch_id(pipeline_stage, entity, source_file)
+    core_object = _build_core_object(
+        core_prefix=core_prefix,
+        load_date=load_date,
+        entity=entity,
+    )
 
-    if control.was_processed(entity, source_file):
+    already_processed = control.was_processed(batch_id)
+    core_exists = bucket.blob(core_object).exists() if already_processed else False
+    if _should_skip_source(already_processed, core_exists):
         LOGGER.info("Skipping previously processed file generation: %s", source_file)
         return
+    if already_processed:
+        LOGGER.warning(
+            "Core output is missing; repairing from accepted source generation: gs://%s/%s",
+            bucket.name,
+            core_object,
+        )
 
     context = control.start_run(
         job_name,
@@ -114,13 +164,15 @@ def main() -> None:
                 invalid_rows=invalid_rows,
             )
 
-        ingested_at = _utc_now().isoformat()
+        processed_at = _utc_now()
         enriched_rows = [
             {
-                **_to_json_record(row),
+                **row,
                 "_batch_id": context.batch_id,
                 "_source_file": context.source_file,
-                "_ingested_at": ingested_at,
+                "_source_generation": str(source_blob.generation),
+                "_processed_at": processed_at,
+                "_schema_version": schema.get("schema_version", "v1"),
             }
             for row in valid_rows
         ]
@@ -134,12 +186,10 @@ def main() -> None:
             loaded_record_count=0,
             quarantine_record_count=len(invalid_rows),
         )
-        loaded_count = _load_bigquery(
-            client=bigquery_client,
-            target_table=target_table,
+        loaded_count = _write_core_parquet(
+            bucket=bucket,
+            core_object=core_object,
             rows=enriched_rows,
-            job_id=load_job_id,
-            location=bq_location,
         )
 
         counts = RunCounts(
@@ -151,14 +201,20 @@ def main() -> None:
             loaded_record_count=loaded_count,
             quarantine_record_count=counts.quarantine_record_count,
         )
-        status = control.complete_run(context, counts)
+        status = control.complete_run(
+            context,
+            counts,
+            quarantine_uri=quarantine_uri,
+        )
         LOGGER.info(
-            "Completed %s: status=%s source=%d loaded=%d quarantine=%d",
+            "Completed %s: status=%s source=%d core=%d quarantine=%d output=gs://%s/%s",
             context.source_file,
             status,
             counts.source_record_count,
             counts.loaded_record_count,
             counts.quarantine_record_count,
+            bucket.name,
+            core_object,
         )
         if status == "FAILED":
             raise RuntimeError("Record reconciliation failed")
@@ -182,32 +238,22 @@ def _read_csv(blob: storage.Blob) -> tuple[list[dict[str, str]], list[str]]:
     return rows, list(reader.fieldnames or [])
 
 
-def _load_bigquery(
-    client: bigquery.Client,
-    target_table: str,
+def _write_core_parquet(
+    bucket: storage.Bucket,
+    core_object: str,
     rows: list[dict[str, Any]],
-    job_id: str,
-    location: str,
 ) -> int:
     if not rows:
         return 0
 
-    try:
-        job = client.load_table_from_json(
-            rows,
-            target_table,
-            job_id=job_id,
-            location=location,
-            job_config=bigquery.LoadJobConfig(
-                write_disposition=bigquery.WriteDisposition.WRITE_APPEND,
-            ),
-        )
-    except Conflict:
-        # A previous execution already submitted this exact source generation.
-        # Reuse its result instead of creating a second append load job.
-        job = client.get_job(job_id, location=location)
-    job.result()
-    return int(job.output_rows or 0)
+    table = pa.Table.from_pylist(rows)
+    sink = pa.BufferOutputStream()
+    pq.write_table(table, sink, compression="snappy")
+    bucket.blob(core_object).upload_from_string(
+        sink.getvalue().to_pybytes(),
+        content_type="application/vnd.apache.parquet",
+    )
+    return table.num_rows
 
 
 def _write_quarantine(
@@ -240,18 +286,6 @@ def _write_quarantine(
         content_type="application/x-ndjson",
     )
     return f"gs://{bucket.name}/{object_name}"
-
-
-def _to_json_record(row: dict[str, Any]) -> dict[str, Any]:
-    converted = {}
-    for key, value in row.items():
-        if isinstance(value, (date, datetime)):
-            converted[key] = value.isoformat()
-        elif isinstance(value, Decimal):
-            converted[key] = str(value)
-        else:
-            converted[key] = value
-    return converted
 
 
 def _required_env(name: str) -> str:
@@ -304,14 +338,53 @@ def _build_source_object(
     )
 
 
-def _build_idempotency_ids(entity: str, source_file: str) -> tuple[str, str]:
-    """Return stable IDs for one immutable GCS object generation."""
-    digest = hashlib.sha256(source_file.encode("utf-8")).hexdigest()
+def _build_core_object(
+    core_prefix: str,
+    load_date: date,
+    entity: str,
+) -> str:
+    """Build the canonical Core-zone Parquet path."""
+    normalized_prefix = core_prefix.strip("/")
+    if not normalized_prefix:
+        raise RuntimeError("CORE_PREFIX must not be empty")
+    return f"{normalized_prefix}/load_date={load_date.isoformat()}/{entity}.parquet"
+
+
+def _resolve_entities(
+    configured_entities: str | None,
+    legacy_entity: str | None,
+) -> list[str]:
+    """Resolve all configured schemas, or preserve the legacy one-entity override."""
+    if configured_entities:
+        requested = [item.strip() for item in configured_entities.split(",")]
+        if requested == ["all"]:
+            requested = []
+    elif legacy_entity:
+        requested = [legacy_entity.strip()]
+    else:
+        requested = []
+
+    available = sorted(path.stem for path in (Path(__file__).parent / "schemas").glob("*.json"))
+    entities = requested or available
+    invalid = [entity for entity in entities if entity not in available]
+    if invalid:
+        raise RuntimeError("Missing schema for entities: " + ", ".join(invalid))
+    if not entities:
+        raise RuntimeError("No entity schemas were found")
+    return entities
+
+
+def _build_batch_id(pipeline_stage: str, entity: str, source_file: str) -> str:
+    """Return a stable ID for one pipeline stage and GCS object generation."""
+    identity = f"{pipeline_stage}|{entity}|{source_file}"
+    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
     safe_entity = re.sub(r"[^A-Za-z0-9_]", "_", entity)
-    return (
-        f"batch_{digest[:24]}",
-        f"wph_load_{safe_entity}_{digest[:32]}",
-    )
+    return f"batch_{safe_entity}_{digest[:24]}"
+
+
+def _should_skip_source(already_processed: bool, core_exists: bool) -> bool:
+    """Skip only when both accepted control state and Core output still exist."""
+    return already_processed and core_exists
 
 
 def _utc_now() -> datetime:

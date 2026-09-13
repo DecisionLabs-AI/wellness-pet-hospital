@@ -1,0 +1,32 @@
+{
+  "entity": "visits",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["visit_id"],
+  "columns": {
+    "visit_id": { "type": "integer", "required": true },
+    "branch_id": { "type": "integer", "required": true },
+    "pet_id": { "type": "integer", "required": true },
+    "appointment_id": { "type": "integer", "required": false },
+    "treating_doctor_id": { "type": "integer", "required": false },
+    "triage_nurse_id": { "type": "integer", "required": false },
+    "visit_type": { "type": "string", "required": true, "max_length": 20 },
+    "check_in_at": { "type": "timestamp", "required": true },
+    "triaged_at": { "type": "timestamp", "required": false },
+    "triage_level": { "type": "string", "required": false, "max_length": 20 },
+    "temperature_c": { "type": "decimal", "required": false },
+    "weight_kg": { "type": "decimal", "required": false },
+    "heart_rate_bpm": { "type": "integer", "required": false },
+    "respiratory_rate_bpm": { "type": "integer", "required": false },
+    "triage_notes": { "type": "string", "required": false },
+    "doctor_started_at": { "type": "timestamp", "required": false },
+    "completed_at": { "type": "timestamp", "required": false },
+    "chief_complaint": { "type": "string", "required": false },
+    "examination_notes": { "type": "string", "required": false },
+    "diagnosis_summary": { "type": "string", "required": false },
+    "treatment_plan": { "type": "string", "required": false },
+    "follow_up_date": { "type": "date", "required": false },
+    "status": { "type": "string", "required": true, "max_length": 30 },
+    "created_at": { "type": "timestamp", "required": true }
+  }
+}

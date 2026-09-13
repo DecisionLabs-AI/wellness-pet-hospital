@@ -1,0 +1,12 @@
+{
+  "entity": "prescriptions",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["prescription_id"],
+  "columns": {
+    "prescription_id": { "type": "integer", "required": true },
+    "visit_id": { "type": "integer", "required": true },
+    "prescribed_at": { "type": "timestamp", "required": true },
+    "notes": { "type": "string", "required": false }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entity": "vaccinations",
+  "schema_version": "v1",
+  "allow_extra_columns": false,
+  "primary_key": ["vaccination_id"],
+  "columns": {
+    "vaccination_id": { "type": "integer", "required": true },
+    "visit_id": { "type": "integer", "required": true },
+    "product_id": { "type": "integer", "required": true },
+    "administered_by_employee_id": { "type": "integer", "required": true },
+    "administered_at": { "type": "timestamp", "required": true },
+    "batch_no": { "type": "string", "required": false, "max_length": 100 },
+    "next_due_date": { "type": "date", "required": false },
+    "notes": { "type": "string", "required": false }
+  }
+}
