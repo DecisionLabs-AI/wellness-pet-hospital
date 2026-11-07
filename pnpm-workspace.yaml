@@ -1,4 +1,0 @@
-packages:
-  - "apps/*"
-  - "jobs/*"
-  - "packages/*"

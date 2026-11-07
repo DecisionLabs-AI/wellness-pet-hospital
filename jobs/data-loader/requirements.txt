@@ -1,4 +1,0 @@
-google-cloud-bigquery>=3.30,<4
-google-cloud-storage>=3.0,<4
-pyarrow>=18,<24
-pydantic>=2.10,<3
