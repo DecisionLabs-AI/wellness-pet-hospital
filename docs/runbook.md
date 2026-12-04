@@ -58,7 +58,8 @@ Open `http://127.0.0.1:8000`. UI and API are served by the same process.
 
 1. Configure the RAW/STG folder IDs and OAuth mode in your local `.env`.
 2. Keep the OAuth Desktop client in `.secrets/oauth_client.json`.
-3. If credentials have expired, run `bash connect_drive.sh` and complete consent.
+3. If credentials have expired, ask the project administrator to renew local Google
+   Application Default Credentials. The reviewer quick start does not require Drive.
 4. Restart `./run.sh` after changing settings.
 5. Inspect `GET /api/storage/status` to check the selected storage adapters.
 
