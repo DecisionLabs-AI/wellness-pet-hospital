@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wellness Pet Data Operations</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon-ops.svg?v=paw1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-ops-32.png?v=paw1" />
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon-ops.png?v=paw1" />
+    <link rel="stylesheet" href="/static/styles.css?v=20261126-load-result" />
+    <link rel="stylesheet" href="/static/ml-observability.css?v=20261127-life1" />
+    <link rel="stylesheet" href="/static/model-health.css?v=20261127-life3" />
+    <link rel="stylesheet" href="/static/sla.css?v=20261126-sla6" />
+    <link rel="stylesheet" href="/static/resume.css?v=20261126-resume4" />
+    <link rel="stylesheet" href="/static/settings.css?v=20261126-scope1" />
+    <link rel="stylesheet" href="/static/run-grid.css?v=20261126-crmpub1" />
+    <link rel="stylesheet" href="/static/platform-shell.css?v=20261126-shell1" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+        <div><b>WELLNESS PET</b><small>Data Operations</small></div>
+      </div>
+      <nav class="side-nav" aria-label="Data Operations">
+        <button class="nav active" data-page="dags"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span>DAGs</span></button>
+        <button class="nav" data-page="runs"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>Run History</span></button>
+        <button class="nav" data-page="monitoring"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M17 12h-2l-2 5-2-10-2 5H7"/></svg><span>Monitoring</span></button>
+        <button class="nav" data-page="observability"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg><span>ML Observability</span></button>
+        <button class="nav" data-page="settings"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="side-bottom">
+      <div class="side-divider" role="separator"></div>
+      <div class="side-profile" aria-label="Signed-in role">
+        <span class="side-avatar"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div><b>Data Platform</b><small>Platform Team</small></div>
+      </div>
+      <form action="/logout" method="post"><button class="nav signout"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Sign out</span></button></form>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <p>WELLNESS PET HOSPITAL · DATA PLATFORM</p>
+          <h1>Data Pipeline Operations</h1>
+        </div>
+        <div class="header-badges"><span class="env-badge" title="Environment"><small>Environment</small><i aria-hidden="true"></i>Production</span><span>Asia/Bangkok</span><span>● Server connected</span></div>
+      </header>
+      <section id="page-dags" class="page active">
+        <div id="dagRefreshControls" class="dag-refresh-toolbar"></div>
+        <div class="toolbar">
+          <div class="segmented">
+            <button class="selected" data-dag-filter="all">All <b id="countAll">3</b></button
+            ><button data-dag-filter="active">Active</button
+            ><button data-dag-filter="paused">Paused</button>
+          </div>
+          <input id="tagFilter" placeholder="Filter DAGs by tag" /><input
+            id="dagSearch"
+            placeholder="Search DAGs"
+          />
+        </div>
+        <div class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>DAG</th>
+                <th>Owner</th>
+                <th>Runs</th>
+                <th title="Intended run frequency. Manual execution in MVP.">Frequency</th>
+                <th>Last Run</th>
+                <th>Recent Tasks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dagRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="page-runs" class="page">
+        <div class="section-title">
+          <div>
+            <h2>Run history</h2>
+            <p>Every DAG execution and reconciliation result.</p>
+          </div>
+          <button onclick="loadRuns()">↻ Refresh</button>
+        </div>
+        <div class="panel table-panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>DAG</th>
+                <th>Mode</th>
+                <th>Load date</th>
+                <th>Status</th>
+                <th>Source</th>
+                <th>Loaded</th>
+                <th>Rejected</th>
+                <th>Duration</th>
+                <th>Started</th>
+              </tr>
+            </thead>
+            <tbody id="runRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="page-monitoring" class="page">
+        <div class="section-title monitoring-heading">
+          <div>
+            <h2>Pipeline Monitoring</h2>
+            <p>Task status, latest stage executions, and run history.</p>
+          </div>
+          <div class="filters">
+            <label
+              >Load date — From<input id="monitorDateFrom" type="date" onchange="monitorDatesChanged()"
+            /></label>
+            <label
+              >To (inclusive)<input id="monitorDateTo" type="date" onchange="monitorDatesChanged()"
+            /></label>
+            <button class="action" onclick="monitorAllDates()">All dates</button>
+            <button class="action" onclick="monitorLatestDate()">Latest date</button>
+            <label
+              >DAG<select id="monitorDag" onchange="refreshCurrentPage(true)">
+                <option value="">All DAGs</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div id="monitorRefreshControls" class="dag-refresh-toolbar"></div>
+        <section id="slaPanel" class="panel sla-panel" aria-live="polite"></section>
+        <div id="monitorContent"></div>
+        <details id="monitorDataQuality" class="panel monitor-disclosure" ontoggle="if (this.open) loadDataQuality()">
+          <summary>Pipeline data quality</summary>
+          <div id="dataQualityContent" aria-live="polite"></div>
+        </details>
+      </section>
+      <section id="page-observability" class="page">
+        <div class="section-title">
+          <div class="ml-title"><h2>ML Observability</h2><span id="mlHeaderChips" class="ml-chips"></span></div>
+          <button class="action" onclick="loadObservability()">↻ Refresh</button>
+        </div>
+        <div id="observabilityContent" aria-live="polite"></div>
+      </section>
+      <section id="page-sql" class="page">
+        <div class="section-title">
+          <div><h2>SQL Explorer</h2><p>Browse RAW / STG files or query the cumulative warehouse — read-only.</p></div>
+          <span id="sqlReadOnlyBadge" class="sql-readonly">● Read-only · Supabase PostgreSQL</span>
+        </div>
+        <div id="sqlNotice" class="sql-notice">SELECT / WITH queries only · Up to 500 rows · 3-second execution limit</div>
+        <div class="sql-layout">
+          <aside class="panel sql-catalog">
+            <div class="sql-panel-heading"><h3>Tables</h3><button class="action" onclick="refreshSQLSource()" aria-label="Refresh table list">↻</button></div>
+            <div class="sql-source-filters">
+              <label>Data source<select id="sqlSource" onchange="setSQLSource(this.value)"><option value="postgres">DWH — Supabase PostgreSQL</option><option value="stg">STG — Staging CSV</option><option value="raw">RAW — Source CSV</option></select></label>
+              <label id="sqlSourceDateLabel" hidden>Load date<select id="sqlSourceDate" onchange="setSQLSourceDate(this.value)"></select></label>
+              <small id="sqlSourceStorage">Current cumulative warehouse</small>
+            </div>
+            <div id="sqlTableList" role="status">Loading tables…</div>
+            <div id="sqlColumns"></div>
+          </aside>
+          <div class="sql-workspace">
+            <section id="sqlSourcePreviewPanel" class="panel sql-source-preview-panel" hidden>
+              <div class="sql-panel-heading"><h3>File preview</h3><span class="sql-readonly">CSV · Read-only</span></div>
+              <p id="sqlSourceContext">Select an entity to preview its first 100 rows.</p>
+              <p class="sql-source-help">Shows the actual CSV header and values. CSV columns are text, not inferred database types. Preview does not run validation, load data or change source files.</p>
+            </section>
+            <section id="sqlEditorPanel" class="panel sql-editor-panel">
+              <div class="sql-panel-heading"><h3>Query editor</h3><label class="sql-example-label">Examples<select id="sqlExample" onchange="useSQLExample(this.value)"><option value="">Choose an example…</option><option value="visits">Visits by date</option><option value="sales">Net sales by branch</option><option value="counts">Fact table row counts</option></select></label></div>
+              <label class="sr-only" for="sqlEditor">SQL query</label>
+              <textarea id="sqlEditor" class="sql-editor" spellcheck="false" placeholder="SELECT * FROM fct_visits LIMIT 100;">SELECT * FROM fct_visits LIMIT 100;</textarea>
+              <div class="sql-editor-actions"><small>Ctrl / ⌘ + Enter to run · Queries are not saved</small><label>Max rows<select id="sqlRowLimit"><option>100</option><option>250</option><option>500</option></select></label><button id="sqlRunButton" class="primary" onclick="runSQLQuery()">▶ Run query</button></div>
+            </section>
+            <section class="panel sql-results-panel" aria-live="polite">
+              <div class="sql-panel-heading"><h3>Results</h3><span id="sqlResultMeta">Run a query or preview a table</span></div>
+              <div id="sqlError" role="alert" hidden></div>
+              <div id="sqlResults" class="sql-results"><div class="sql-empty">Select a table → Preview, or write SQL and click Run query.</div></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="page-settings" class="page">
+        <div class="section-title">
+          <div>
+            <h2>Pipeline Settings</h2>
+            <p>Manage global pipeline execution preferences.</p>
+          </div>
+        </div>
+        <div id="settingsContent"><p class="muted">Loading settings…</p></div>
+      </section>
+      <section id="page-detail" class="page">
+        <button class="back" onclick="showPage('dags')">← Back to DAGs</button>
+        <div id="dagDetail"></div>
+      </section>
+    </main>
+    <dialog id="monitorRunDialog" class="monitor-task-dialog" aria-labelledby="monitorRunDialogTitle">
+      <div class="monitor-dialog-shell">
+        <div class="monitor-dialog-heading"><h2 id="monitorRunDialogTitle">Execution details</h2><form method="dialog"><button class="action" aria-label="Close execution details">Close</button></form></div>
+        <div id="monitorRunDialogBody" class="monitor-dialog-body"></div>
+      </div>
+    </dialog>
+    <dialog id="monitorTaskDialog" class="monitor-task-dialog" aria-labelledby="monitorTaskDialogTitle" aria-describedby="monitorTaskDialogScope" oncancel="closeMonitorTasks()" onclick="if(event.target===this)closeMonitorTasks()">
+      <div class="monitor-dialog-shell">
+        <div class="monitor-dialog-heading">
+          <div><h2 id="monitorTaskDialogTitle">Tasks</h2><p id="monitorTaskDialogScope"></p></div>
+          <button type="button" class="action monitor-dialog-close" aria-label="Close task popup" onclick="closeMonitorTasks()" autofocus>✕</button>
+        </div>
+        <div id="monitorTaskDialogControls" class="monitor-dialog-controls">
+          <label for="monitorTaskSearch">Find a task</label>
+          <input id="monitorTaskSearch" type="search" placeholder="Search task, DAG or load date…" oninput="searchMonitorTasks(this.value)" />
+          <small>Latest attempt per task and load date. Select Details / Logs to inspect without leaving this page.</small>
+        </div>
+        <div id="monitorTaskDialogBody" class="monitor-dialog-body"></div>
+        <div id="monitorTaskDialogFooter" class="monitor-dialog-footer"></div>
+      </div>
+    </dialog>
+    <div id="toast"></div>
+    <script src="/static/vendor/prism/prism-core.min.js" data-manual></script>
+    <script src="/static/vendor/prism/prism-python.min.js"></script>
+    <script src="/static/app.js?v=20261126-taskmode1"></script>
+    <script src="/static/resume.js?v=20261126-resume4"></script>
+    <script src="/static/settings.js?v=20261126-4dags2"></script>
+    <script src="/static/data-quality.js?v=20261125"></script>
+    <script src="/static/sla.js?v=20261126-sla5"></script>
+    <script src="/static/observability.js?v=20261127-life1"></script>
+    <script src="/static/model-health.js?v=20261127-life1"></script>
+    <script src="/static/sql-explorer.js?v=20261124-portal"></script>
+  </body>
+</html>

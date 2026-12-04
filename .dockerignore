@@ -1,0 +1,27 @@
+# Secrets — never bake into the image (pass at runtime with --env-file / volumes)
+.env
+.env.*
+!.env.example
+.secrets/
+**/gcp-*.json
+**/*service-account*.json
+**/client_secret*.json
+**/*oauth*client*.json
+**/*.pem
+**/*.key
+
+# Runtime data (mount as a volume instead)
+data/
+
+# Local-only / heavy
+.venv/
+.venv-platform/
+archive/
+docs/screenshots/
+.ruff_cache/
+.pytest_cache/
+.vscode/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+.git/

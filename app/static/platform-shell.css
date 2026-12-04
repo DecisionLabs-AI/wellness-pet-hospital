@@ -1,0 +1,23 @@
+/* Data Platform shell: Environment badge in the header; role/profile + Sign out pinned to the sidebar bottom
+   (same pattern as the Management / OPS-CRM portal sidebars). Navy/teal theme; loaded after styles.css. */
+.side-bottom { margin-top: auto; display: grid; gap: 6px; }
+.side-bottom .side-divider { margin: 8px 6px 8px; }
+.side-profile { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+.side-avatar { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #24496a; color: #35d0c3; }
+.side-avatar .nav-icon { width: 16px; height: 16px; }
+.side-profile b, .side-profile small { display: block; }
+.side-profile b { font-size: 13.5px; font-weight: 600; color: #fff; }
+.side-profile small { margin-top: 2px; font-size: 12px; color: #c9d7df; opacity: .8; }
+.side-bottom form { margin: 0; }
+.header-badges { align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.header-badges .env-badge { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 700; }
+.env-badge small { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.env-badge i { width: 8px; height: 8px; border-radius: 50%; background: #39d39f; box-shadow: 0 0 0 3px #d7f3ea; }
+@media (max-width: 1050px) {
+  .side-profile { justify-content: center; padding: 6px 0; }
+  .side-profile > div { display: none; }
+}
+@media (max-width: 760px) {
+  .header-badges { display: flex; }
+  .header-badges span:not(.env-badge) { display: none; }
+}

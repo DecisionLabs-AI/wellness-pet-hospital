@@ -1,0 +1,35 @@
+/* CRM Pet Overview panel (purple/white theme from dashboard.css tokens). */
+.pet-overview { gap: 12px; }
+.pet-id-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pet-id-row h3 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.pet-id-row .badge { font-size: 12px; padding: 4px 10px; }
+.pet-identity { margin: 0; font-size: 14px; color: var(--sub); }
+.pet-identity b { color: var(--ink); }
+.pet-na { color: var(--sub); font-style: italic; font-weight: 500; }
+.pet-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 2px 0; }
+.pet-kpi { background: var(--soft); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.pet-kpi small { display: block; font-size: 12.5px; color: var(--sub); line-height: 1.3; }
+.pet-kpi strong { display: block; margin-top: 4px; font-size: 21px; font-weight: 760; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pet-review-inline { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+.pet-review-inline label { flex: 0 1 200px; }
+.pet-review-inline .btn { height: 34px; }
+.crm-offer { display: grid; gap: 6px; padding: 16px 16px 14px; border: 1px solid #ddd0fb; border-radius: 14px; background: #f3eeff; }
+.crm-offer h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--accent); }
+.crm-offer-icon { flex: none; color: var(--accent); }
+.crm-offer-sub { margin: 4px 0 0; font-size: 13px; font-weight: 650; color: var(--sub); }
+.crm-offer-title { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.crm-offer-text { margin: 0; font-size: 14px; color: #4a3d73; }
+.crm-offer-note { margin: 2px 0 0; font-size: 11.5px; color: var(--sub); }
+.crm-offer-more { border-top: 1px solid #ddd0fb; padding-top: 8px; }
+.crm-offer-more summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--accent); }
+.crm-offer-more ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12.5px; color: var(--ink); }
+@media (max-width: 700px) { .pet-kpis { grid-template-columns: 1fr 1fr; } .pet-kpi strong { font-size: 18px; } .crm-offer-title { font-size: 19px; } }
+
+/* Kanban drag & drop (CRM queue). Drop zones appear only while a card is dragged. */
+.petcard[draggable="true"] { cursor: grab; }
+.petcard.is-dragging { opacity: .45; }
+.drop-zones { display: none; gap: 6px; margin-top: 8px; }
+.board.dragging .drop-zones { display: grid; }
+.drop-zone { padding: 14px 10px; border: 2px dashed #c4b5fd; border-radius: 12px; background: #fff; text-align: center; font-size: 12px; font-weight: 700; color: var(--accent); }
+.drop-zone.over { background: var(--tint); border-color: var(--accent); }
+.drop-zone.current { opacity: .45; border-style: dotted; }

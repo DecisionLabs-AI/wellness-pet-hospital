@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-platform/
+.secrets/
+__pycache__/
+*.pyc
+data/
+.DS_Store
+
+# Google service-account credentials (never commit private keys)
+gcp-*.json
+*service-account*.json
+client_secret*.json
+*oauth*client*.json
+*.pem
+*.key
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+

@@ -1,0 +1,48 @@
+/* SLA Monitoring (Monitoring page). Navy/teal theme; status colours always paired with a text label. */
+.sla-panel { padding: 16px 20px 18px; margin-bottom: 18px; display: grid; gap: 14px; transition: opacity .15s ease; }
+.sla-panel.sla-loading { opacity: .6; }
+.sla-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.sla-head h3 { margin: 0; font-size: 17px; color: var(--navy); }
+.sla-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.sla-controls { display: flex; align-items: flex-end; gap: 10px; }
+.sla-controls label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.sla-controls input { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+.sla-empty { margin: 0; }
+.sla-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sla-card { border: 1px solid var(--line); border-left: 4px solid #9fb3bd; border-radius: 12px; padding: 10px 14px; background: #fff; display: grid; gap: 6px; align-content: start; }
+.sla-card.on-time { border-left-color: #28a66c; }
+.sla-card.pending { border-left-color: #3e7fc3; }
+.sla-card.late { border-left-color: #e3a224; }
+.sla-card.breached { border-left-color: #cf4d4d; }
+.sla-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sla-card h4 { margin: 0; font-size: 14px; color: var(--navy); }
+.sla-card-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.sla-card-main b { font-size: 18px; color: var(--ink); }
+.sla-card-main > span:last-child { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.sla-detail, .sla-cause { margin: 0; font-size: 12px; color: var(--muted); }
+.sla-cause b { color: var(--ink); }
+.sla-pill { flex: none; display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .5px; white-space: nowrap; background: #eef3f5; color: #52646e; }
+.sla-pill.on-time { background: #e5f4ec; color: #127e58; }
+.sla-pill.pending { background: #e8eff8; color: #2f5f93; }
+.sla-pill.late { background: #fff1d8; color: #875300; }
+.sla-pill.breached { background: #fbeaea; color: #b34141; }
+.sla-pill.unknown { background: #eef3f5; color: #52646e; }
+.sla-evidence { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .3px; vertical-align: 1px; }
+.sla-evidence.recorded { background: #e3f3f0; color: #0f6f66; }
+.sla-evidence.observed { background: #fff; color: #52646e; border: 1px dashed #9fb3bd; }
+.sla-summary { margin: 0; }
+.sla-summary table { width: 100%; }
+.sla-summary th, .sla-summary td { padding: 9px 12px; font-size: 13px; text-align: left; vertical-align: top; }
+.sla-summary td b { color: var(--navy); }
+.sla-summary td small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.sla-actual-time { font-weight: 600; margin-right: 6px; }
+.sla-delay { font-weight: 600; white-space: nowrap; }
+.sla-tr.late .sla-delay { color: #875300; }
+.sla-tr.breached .sla-delay { color: #b34141; }
+.sla-tr.on-time .sla-delay { color: #127e58; }
+.sla-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -6px 0 0; font-size: 11px; color: var(--muted); }
+.sla-sources summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--navy); padding: 4px 0; }
+.sla-sources > p { margin: 6px 0 8px; font-size: 12px; }
+.sla-sources td, .sla-sources th { padding: 7px 10px; font-size: 12px; }
+.sla-sources td small { display: block; font-size: 10px; color: var(--muted); }
+@media (max-width: 1100px) { .sla-cards { grid-template-columns: 1fr; } }

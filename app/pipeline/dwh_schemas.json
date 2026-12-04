@@ -1,0 +1,104 @@
+{
+  "dim_date": {
+    "primary_key": ["date_key"],
+    "columns": {
+      "date_key": {"type":"integer","required":true}, "full_date": {"type":"date","required":true},
+      "day_name": {"type":"string","required":true,"max_length":20}, "day_of_week": {"type":"integer","required":true,"min":1,"max":7},
+      "day_of_month": {"type":"integer","required":true,"min":1,"max":31}, "week_of_year": {"type":"integer","required":true,"min":1,"max":53},
+      "month_no": {"type":"integer","required":true,"min":1,"max":12}, "month_name": {"type":"string","required":true,"max_length":20},
+      "quarter_no": {"type":"integer","required":true,"min":1,"max":4}, "year_no": {"type":"integer","required":true},
+      "is_weekend": {"type":"boolean","required":true}, "is_public_holiday": {"type":"boolean","required":true},
+      "holiday_name": {"type":"string","max_length":150}
+    }
+  },
+  "dim_branch": {
+    "primary_key": ["branch_id"],
+    "columns": {
+      "branch_id": {"type":"integer","required":true}, "branch_name": {"type":"string","required":true,"max_length":150},
+      "phone": {"type":"string","max_length":30}, "subdistrict": {"type":"string","max_length":100},
+      "district": {"type":"string","max_length":100}, "province": {"type":"string","max_length":100},
+      "postal_code": {"type":"string","max_length":10}, "opened_date": {"type":"date"}, "is_active": {"type":"boolean","required":true}
+    }
+  },
+  "dim_customer": {
+    "primary_key": ["customer_id"],
+    "columns": {
+      "customer_id": {"type":"integer","required":true}, "first_name": {"type":"string","required":true,"max_length":100},
+      "last_name": {"type":"string","max_length":100}, "phone": {"type":"string","max_length":30},
+      "email": {"type":"string","max_length":150}, "subdistrict": {"type":"string","max_length":100},
+      "district": {"type":"string","max_length":100}, "province": {"type":"string","max_length":100},
+      "postal_code": {"type":"string","max_length":10}, "registered_date": {"type":"date"}, "is_active": {"type":"boolean","required":true}
+    }
+  },
+  "dim_pet": {
+    "primary_key": ["pet_id"],
+    "columns": {
+      "pet_id": {"type":"integer","required":true}, "pet_name": {"type":"string","required":true,"max_length":100},
+      "species_name": {"type":"string","max_length":100}, "breed_name": {"type":"string","max_length":100},
+      "mixed_breed_detail": {"type":"string","max_length":255}, "sex": {"type":"string","max_length":20},
+      "birth_date": {"type":"date"}, "age_range": {"type":"string","max_length":30}, "color": {"type":"string","max_length":100},
+      "first_visit_date": {"type":"date"}, "last_visit_date": {"type":"date"}
+    }
+  },
+  "dim_employee": {
+    "primary_key": ["employee_id"],
+    "columns": {
+      "employee_id": {"type":"integer","required":true}, "employee_code": {"type":"string","required":true,"max_length":30},
+      "full_name": {"type":"string","required":true,"max_length":200}, "employee_role": {"type":"string","required":true,"max_length":30},
+      "license_no": {"type":"string","max_length":100}, "specialty": {"type":"string","max_length":150},
+      "home_branch_id": {"type":"integer"}, "is_active": {"type":"boolean","required":true}
+    }
+  },
+  "dim_product": {
+    "primary_key": ["product_id"],
+    "columns": {
+      "product_id": {"type":"integer","required":true}, "product_type": {"type":"string","required":true,"max_length":30},
+      "sku": {"type":"string","required":true,"max_length":50}, "product_name": {"type":"string","required":true,"max_length":200},
+      "generic_name": {"type":"string","max_length":200}, "active_ingredient": {"type":"string","max_length":255},
+      "strength": {"type":"string","max_length":100}, "dosage_form": {"type":"string","max_length":100},
+      "pack_size": {"type":"string","max_length":100}, "unit": {"type":"string","max_length":30},
+      "standard_selling_price": {"type":"decimal","required":true}, "is_active": {"type":"boolean","required":true}
+    }
+  },
+  "fct_visits": {
+    "primary_key": ["visit_id"],
+    "columns": {
+      "visit_id": {"type":"integer","required":true}, "visit_date_key": {"type":"integer","required":true},
+      "follow_up_date_key": {"type":"integer"}, "branch_key": {"type":"integer","required":true},
+      "owner_customer_key": {"type":"integer","required":true}, "brought_by_customer_key": {"type":"integer"},
+      "pet_key": {"type":"integer","required":true}, "doctor_employee_key": {"type":"integer"}, "nurse_employee_key": {"type":"integer"},
+      "brought_by_relationship": {"type":"string","max_length":30}, "visit_type": {"type":"string","required":true,"max_length":20},
+      "visit_status": {"type":"string","required":true,"max_length":30}, "triage_level": {"type":"string","max_length":20},
+      "check_in_at": {"type":"timestamp","required":true}, "triaged_at": {"type":"timestamp"},
+      "doctor_started_at": {"type":"timestamp"}, "completed_at": {"type":"timestamp"},
+      "visit_count": {"type":"integer","required":true,"min":1,"max":1}, "wait_triage_minutes": {"type":"decimal","min":0},
+      "wait_doctor_minutes": {"type":"decimal","min":0}, "treatment_minutes": {"type":"decimal","min":0},
+      "total_visit_minutes": {"type":"decimal","min":0}, "temperature_c": {"type":"decimal"}, "weight_kg": {"type":"decimal"},
+      "heart_rate_bpm": {"type":"integer"}, "respiratory_rate_bpm": {"type":"integer"}, "loaded_at": {"type":"timestamp","required":true}
+    }
+  },
+  "fct_invoice_lines": {
+    "primary_key": ["invoice_item_id"],
+    "columns": {
+      "invoice_item_id": {"type":"integer","required":true}, "invoice_id": {"type":"integer","required":true},
+      "visit_id": {"type":"integer"}, "invoice_date_key": {"type":"integer","required":true},
+      "branch_key": {"type":"integer","required":true}, "bill_to_customer_key": {"type":"integer","required":true},
+      "pet_key": {"type":"integer"}, "product_key": {"type":"integer"}, "quantity": {"type":"decimal","required":true},
+      "unit_price": {"type":"decimal","required":true}, "gross_amount": {"type":"decimal","required":true},
+      "discount_amount": {"type":"decimal","required":true}, "net_amount": {"type":"decimal","required":true},
+      "unit_cost": {"type":"decimal","required":true}, "cost_amount": {"type":"decimal","required":true},
+      "margin_amount": {"type":"decimal","required":true}, "line_count": {"type":"integer","required":true,"min":1,"max":1},
+      "loaded_at": {"type":"timestamp","required":true}
+    }
+  },
+  "fct_payments": {
+    "primary_key": ["invoice_id"],
+    "columns": {
+      "invoice_id": {"type":"integer","required":true}, "payment_date_key": {"type":"integer","required":true},
+      "branch_key": {"type":"integer","required":true}, "bill_to_customer_key": {"type":"integer","required":true},
+      "payer_customer_key": {"type":"integer"}, "payment_method": {"type":"string","required":true,"max_length":30},
+      "payment_status": {"type":"string","required":true,"max_length":30}, "paid_amount": {"type":"decimal","required":true},
+      "payment_count": {"type":"integer","required":true,"min":1,"max":1}, "loaded_at": {"type":"timestamp","required":true}
+    }
+  }
+}

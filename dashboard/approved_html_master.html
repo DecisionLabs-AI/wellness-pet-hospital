@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellness Pet Hospital · Sukhumvit CRM (v2 Preview)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            lavender: {
+              bg: '#F5F3FF',
+              subtle: '#FAF9FF',
+              pill: '#EDE9FE',
+              border: '#E5DFFB',
+              card: '#ECE7FD',
+            },
+            plum: {
+              DEFAULT: '#24124D',
+              secondary: '#5B4B8A',
+              muted: '#8275A8',
+            },
+            violetcrm: {
+              DEFAULT: '#6D28D9',
+              hover: '#5B21B6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F3FF;
+      color: #24124D;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .crm-shadow {
+      box-shadow: 0 2px 10px rgba(76, 29, 149, 0.045);
+    }
+    .hero-shadow {
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.08);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D8CEFA;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 lg:shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-lavender-border flex flex-col justify-between p-4 lg:p-5">
+      <div>
+        <div class="flex items-center justify-between lg:block mb-4 lg:mb-6">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-violetcrm text-white font-bold text-sm">W</span>
+            <div>
+              <div class="text-sm font-extrabold text-plum leading-tight">Wellness Pet Hospital</div>
+              <div class="text-xs font-semibold text-violetcrm">Sukhumvit Branch · CRM v2</div>
+            </div>
+          </div>
+          <span class="lg:hidden inline-flex items-center rounded-full bg-lavender-pill px-2.5 py-0.5 text-[11px] font-semibold text-violetcrm">
+            Sukhumvit Only
+          </span>
+        </div>
+
+        <div class="text-[11px] font-bold uppercase tracking-wider text-plum-muted mb-2 px-1">Pages</div>
+        <nav class="grid grid-cols-2 lg:grid-cols-1 gap-2 mb-5">
+          <button
+            id="nav-management"
+            type="button"
+            onclick="switchPage('management')"
+            class="flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-violetcrm text-white shadow-sm"
+          >
+            <span>📊</span>
+            <span>Management</span>
+          </button>
+          <button
+            id="nav-operations"
+            type="button"
+            onclick="switchPage('operations')"
+            class="flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-plum-secondary hover:bg-lavender-pill"
+          >
+            <span>🗂️</span>
+            <span>CRM Operations</span>
+          </button>
+        </nav>
+
+        <div class="hidden lg:block rounded-xl bg-lavender-subtle border border-lavender-card p-3.5 text-xs text-plum-secondary space-y-1.5">
+          <div class="font-bold text-plum">Analytics Guardrails</div>
+          <div>Branch: <span class="font-semibold text-plum">Sukhumvit Only</span></div>
+          <div>Model: <span class="font-semibold text-plum">V4/V5/V6 · Target V3.1</span></div>
+          <div>Risk Cutoff: <code class="text-[11px] bg-white px-1.5 py-0.5 rounded border border-lavender-border text-violetcrm font-semibold">0.6957092945101275</code></div>
+          <div>Value Cutoff: <span class="font-semibold text-plum">฿13,625</span></div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block pt-4 border-t border-lavender-border text-[11px] text-plum-muted leading-relaxed">
+        <div class="font-semibold text-plum-secondary mb-0.5">Demo Session Preview</div>
+        Interactive sample view illustrating layout, priority filter, Kanban &amp; List sync, and Pet Detail Panel.
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-white border-b border-lavender-card px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 id="header-title" class="text-lg sm:text-xl font-extrabold text-plum tracking-tight">Management</h1>
+          <p id="header-subtitle" class="text-xs sm:text-sm text-plum-secondary">How is Pet retention risk looking, and where should management focus?</p>
+        </div>
+        <span class="inline-flex items-center rounded-full bg-lavender-subtle border border-lavender-card px-3 py-1 text-xs font-medium text-plum-secondary">
+          Demo State
+        </span>
+      </header>
+
+      <!-- PAGE 1: MANAGEMENT -->
+      <main id="page-management" class="p-4 sm:p-6 space-y-5 max-w-7xl w-full mx-auto">
+        <!-- Top Management · Portfolio Explorer (Replaces Top KPI Cards) -->
+        <section class="rounded-2xl bg-white border border-lavender-card p-5 crm-shadow space-y-4 hero-shadow">
+          <div class="flex items-start gap-3">
+            <div class="h-9 w-9 rounded-xl bg-violetcrm text-white flex items-center justify-center shrink-0 font-bold text-sm">
+              ⇄
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-plum leading-snug">Management · Portfolio Explorer</h2>
+              <p class="text-xs text-plum-muted">Filter CRM Priority</p>
+            </div>
+          </div>
+
+          <!-- Priority Filter Tabs (All, P1, P2, P3, P4) -->
+          <div id="portfolio-priority-tabs" class="grid grid-cols-5 gap-1.5 rounded-xl bg-lavender-subtle border border-lavender-card p-1.5">
+            <button type="button" data-p="ALL" onclick="selectPortfolioPriority('ALL')" class="p-tab-btn py-2 px-3 rounded-lg text-xs font-bold bg-violetcrm text-white shadow-sm transition">
+              All
+            </button>
+            <button type="button" data-p="P1" onclick="selectPortfolioPriority('P1')" class="p-tab-btn py-2 px-3 rounded-lg text-xs font-bold text-plum-secondary hover:bg-lavender-pill transition">
+              P1
+            </button>
+            <button type="button" data-p="P2" onclick="selectPortfolioPriority('P2')" class="p-tab-btn py-2 px-3 rounded-lg text-xs font-bold text-plum-secondary hover:bg-lavender-pill transition">
+              P2
+            </button>
+            <button type="button" data-p="P3" onclick="selectPortfolioPriority('P3')" class="p-tab-btn py-2 px-3 rounded-lg text-xs font-bold text-plum-secondary hover:bg-lavender-pill transition">
+              P3
+            </button>
+            <button type="button" data-p="P4" onclick="selectPortfolioPriority('P4')" class="p-tab-btn py-2 px-3 rounded-lg text-xs font-bold text-plum-secondary hover:bg-lavender-pill transition">
+              P4
+            </button>
+          </div>
+
+          <!-- Dynamic 2x2 KPI Grid -->
+          <div id="portfolio-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+          <!-- CRM Portfolio Distribution -->
+          <div class="rounded-2xl border border-lavender-card bg-white p-4 space-y-3">
+            <h3 class="text-sm font-bold text-plum">CRM Portfolio Distribution</h3>
+            <div id="portfolio-distribution-bars" class="space-y-3"></div>
+          </div>
+
+          <!-- Portfolio Management Insight -->
+          <div id="portfolio-insight-box" class="rounded-xl bg-lavender-subtle border border-lavender-card px-4 py-3 space-y-1">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-violetcrm">
+              <span>💡</span>
+              <span id="portfolio-insight-title">Portfolio Management Insight</span>
+            </div>
+            <p id="portfolio-insight-text" class="text-xs text-plum-secondary leading-relaxed"></p>
+          </div>
+        </section>
+
+        <!-- Funnel & Risk x Historical Value Matrix -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Retention Attention Funnel -->
+          <div class="lg:col-span-5 rounded-2xl bg-white border border-lavender-card p-5 crm-shadow flex flex-col justify-between">
+            <div>
+              <h2 class="text-base font-bold text-plum">Retention Attention Funnel</h2>
+              <p class="text-xs text-plum-muted mt-0.5 mb-4">310 Eligible &rarr; 69 High Risk &rarr; 16 P1</p>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-plum">Eligible Pets</span>
+                    <span class="text-plum font-bold">310</span>
+                  </div>
+                  <div class="w-full h-8 rounded-xl bg-lavender-subtle overflow-hidden border border-lavender-card">
+                    <div class="h-full rounded-xl bg-purple-300 flex items-center justify-end pr-3 text-xs font-bold text-plum" style="width: 100%;">
+                      100%
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-plum">High Risk Pets</span>
+                    <span class="text-plum font-bold">69</span>
+                  </div>
+                  <div class="w-full h-8 rounded-xl bg-lavender-subtle overflow-hidden border border-lavender-card">
+                    <div class="h-full rounded-xl bg-purple-500 flex items-center justify-end pr-2.5 text-xs font-bold text-white" style="width: 24%;">
+                      22.3%
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-violetcrm font-bold">Priority 1 (P1)</span>
+                    <span class="text-violetcrm font-extrabold">16</span>
+                  </div>
+                  <div class="w-full h-8 rounded-xl bg-lavender-subtle overflow-hidden border border-violet-300">
+                    <div class="h-full rounded-xl bg-violetcrm flex items-center justify-end pr-2 text-xs font-bold text-white" style="width: 11%;">
+                      5.2%
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-lavender-card text-xs text-plum-secondary">
+              Narrowing from <strong>310</strong> eligible Pets to <strong>69</strong> High Risk and <strong>16</strong> P1 targets manual outreach where risk and past spend coincide.
+            </div>
+          </div>
+
+          <!-- Risk x Historical Value Matrix (with Cost per pet) -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-lavender-card p-5 crm-shadow">
+            <h2 class="text-base font-bold text-plum">Risk &times; Historical Value Matrix</h2>
+            <p class="text-xs text-plum-muted mt-0.5 mb-4">Prioritization quadrants (Risk cutoff ≥ 0.6957092945101275 · Value cutoff ≥ ฿13,625)</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- P1 Highlighted -->
+              <div class="rounded-xl border-2 border-violetcrm bg-lavender-pill/70 p-4 shadow-sm flex flex-col justify-between min-h-[116px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-plum">P1: High Risk &times; High Value</span>
+                  <span class="inline-flex items-center rounded-full bg-red-100 text-red-800 px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap">Review First</span>
+                </div>
+                <div class="mt-2 space-y-0.5">
+                  <div class="text-xs font-bold text-violetcrm">16 Pets · ฿286,997</div>
+                  <div class="text-[11px] font-semibold text-plum-secondary">Cost per pet: ฿17,937 (Hist. Value / Pets)</div>
+                </div>
+              </div>
+
+              <!-- P2 -->
+              <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-4 flex flex-col justify-between min-h-[116px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-plum">P2: High Risk &times; Low Value</span>
+                  <span class="inline-flex items-center rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap">Selective Review</span>
+                </div>
+                <div class="mt-2 space-y-0.5">
+                  <div class="text-xs font-semibold text-plum-secondary">53 Pets · ฿436,249 Hist. Value</div>
+                  <div class="text-[11px] text-plum-muted">Cost per pet: ฿8,231 (Hist. Value / Pets)</div>
+                </div>
+              </div>
+
+              <!-- P3 -->
+              <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-4 flex flex-col justify-between min-h-[116px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-plum">P3: Low Risk &times; High Value</span>
+                  <span class="inline-flex items-center rounded-full bg-indigo-100 text-indigo-800 px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap">Protect / Monitor</span>
+                </div>
+                <div class="mt-2 space-y-0.5">
+                  <div class="text-xs font-semibold text-plum-secondary">74 Pets · ฿1,654,140 Hist. Value</div>
+                  <div class="text-[11px] text-plum-muted">Cost per pet: ฿22,353 (Hist. Value / Pets)</div>
+                </div>
+              </div>
+
+              <!-- P4 -->
+              <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-4 flex flex-col justify-between min-h-[116px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-plum">P4: Low Risk &times; Low Value</span>
+                  <span class="inline-flex items-center rounded-full bg-gray-200 text-gray-700 px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap">Monitor</span>
+                </div>
+                <div class="mt-2 space-y-0.5">
+                  <div class="text-xs font-semibold text-plum-secondary">167 Pets · ฿1,254,829 Hist. Value</div>
+                  <div class="text-[11px] text-plum-muted">Cost per pet: ฿7,514 (Hist. Value / Pets)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Retention Risk Trend Placeholder -->
+        <section class="rounded-2xl border border-lavender-card bg-white p-5 crm-shadow space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-plum">Retention Risk Trend</h3>
+              <p class="text-xs text-plum-muted">Change over chronological snapshots</p>
+            </div>
+            <span class="text-xs font-bold text-violetcrm">📈</span>
+          </div>
+
+          <div class="rounded-xl bg-lavender-subtle border border-lavender-card py-7 px-4 text-center space-y-1.5">
+            <div class="text-lg text-plum-muted">🗄️</div>
+            <div class="text-xs sm:text-sm font-bold text-plum">Awaiting verified historical snapshots</div>
+            <div class="text-xs text-plum-secondary">แสดง High-Risk Rate และ P1 Count ตามเวลาจริง เมื่อข้อมูลพร้อม</div>
+          </div>
+
+          <div class="text-xs text-plum-muted">
+            ไม่สร้างตัวเลข Trend สมมติ และไม่เปรียบเทียบประชากรที่มีเงื่อนไขต่างกันโดยไม่ตรวจสอบ
+          </div>
+        </section>
+
+        <!-- Management Decision Card -->
+        <section class="rounded-xl bg-lavender-subtle border border-lavender-card px-4 py-3.5 space-y-1.5 text-xs text-plum-secondary crm-shadow">
+          <div class="flex items-center gap-2 font-extrabold text-plum text-xs sm:text-sm mb-1">
+            <span>💼</span>
+            <span>Management Decision</span>
+          </div>
+          <div><strong class="text-plum">Problem:</strong> 69 จาก 310 Eligible Pets มี Predicted Risk สูง</div>
+          <div><strong class="text-plum">Reason for Prioritization:</strong> Risk และ Historical Value แตกต่างกันระหว่าง P1–P4</div>
+          <div><strong class="text-plum">Action:</strong> Review P1 ก่อน พิจารณา P2 ตามความเหมาะสม และรักษาความสัมพันธ์กับ P3</div>
+        </section>
+      </main>
+
+      <!-- PAGE 2: CRM OPERATIONS -->
+      <main id="page-operations" class="hidden p-4 sm:p-6 space-y-4 max-w-7xl w-full mx-auto">
+        <div class="rounded-xl bg-lavender-pill/80 border border-violet-300 px-4 py-2.5 text-xs text-plum flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-violetcrm">DEMO WORKFLOW:</span>
+            Contact Status, Next Action, and CRM Notes are local session preview only. No outreach history is fabricated.
+          </div>
+          <button type="button" onclick="resetDemoState()" class="text-xs font-semibold text-violetcrm underline hover:text-violetcrm-hover">
+            Reset Demo Edits
+          </button>
+        </div>
+
+        <section class="rounded-2xl bg-white border border-lavender-card p-4 crm-shadow">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Search Pet ID</label>
+              <input
+                id="filter-search"
+                type="text"
+                oninput="renderOps()"
+                placeholder="e.g. SKV-104"
+                class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-3 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Priority</label>
+              <select id="filter-priority" onchange="renderOps()" class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+                <option value="ALL">All Priorities</option>
+                <option value="P1">P1 (High Risk × High Value)</option>
+                <option value="P2">P2 (High Risk × Low Value)</option>
+                <option value="P3">P3 (Low Risk × High Value)</option>
+                <option value="P4">P4 (Low Risk × Low Value)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Risk Tier</label>
+              <select id="filter-risk" onchange="renderOps()" class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+                <option value="ALL">All Risk Levels</option>
+                <option value="HIGH">High Risk (≥ cutoff)</option>
+                <option value="LOW">Lower Risk (&lt; cutoff)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Contact Status</label>
+              <select id="filter-status" onchange="renderOps()" class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+                <option value="ALL">All Statuses</option>
+                <option value="Need Attention">Need Attention</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Booked">Booked</option>
+                <option value="No Answer">No Answer</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Recency Filter</label>
+              <select id="filter-recency" onchange="renderOps()" class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+                <option value="ALL">Any Recency</option>
+                <option value="OVER60">&gt; 60 days</option>
+                <option value="30TO60">30–60 days</option>
+                <option value="UNDER30">&lt; 30 days</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Sort By</label>
+              <select id="sort-by" onchange="renderOps()" class="w-full rounded-lg border border-lavender-border bg-lavender-subtle px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+                <option value="risk_desc">Risk Prob (High &rarr; Low)</option>
+                <option value="val_desc">Historical Value (High &rarr; Low)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-lavender-card flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl bg-lavender-subtle p-1 border border-lavender-border">
+              <button
+                id="btn-view-kanban"
+                type="button"
+                onclick="setViewMode('kanban')"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-violetcrm text-white transition"
+              >
+                Kanban Board
+              </button>
+              <button
+                id="btn-view-list"
+                type="button"
+                onclick="setViewMode('list')"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-plum-secondary hover:text-plum transition"
+              >
+                List Pets View
+              </button>
+            </div>
+            <div id="result-counter" class="text-xs font-semibold text-plum-secondary"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div id="workspace-pane" class="xl:col-span-8"></div>
+
+          <aside class="xl:col-span-4 rounded-2xl bg-white border border-lavender-card p-4 sm:p-5 crm-shadow">
+            <div class="flex items-center justify-between border-b border-lavender-card pb-3 mb-3.5">
+              <div>
+                <h2 class="text-sm font-extrabold text-plum">Pet Detail Panel</h2>
+                <p class="text-[11px] text-plum-muted">Demo status &amp; note sync across Kanban &amp; List</p>
+              </div>
+              <span id="detail-priority-badge"></span>
+            </div>
+
+            <div id="detail-body" class="space-y-3 text-xs"></div>
+          </aside>
+        </section>
+
+        <!-- Full Pet Detail View (Opened when clicking "Open Full Detail Page") -->
+        <section id="full-detail-modal" class="hidden rounded-2xl bg-white border-2 border-violetcrm p-5 sm:p-6 hero-shadow space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-lavender-card pb-4">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="closeFullDetail()" class="rounded-xl border border-lavender-border bg-lavender-subtle hover:bg-lavender-pill px-3 py-1.5 text-xs font-bold text-plum transition">
+                &larr; Back to CRM Workspace
+              </button>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 id="full-detail-pet-id" class="text-lg font-extrabold text-plum"></h2>
+                  <span id="full-detail-priority"></span>
+                  <span id="full-detail-status-pill" class="inline-flex rounded-full bg-lavender-pill text-violetcrm px-2.5 py-0.5 text-[11px] font-bold"></span>
+                </div>
+                <p id="full-detail-subtitle" class="text-xs text-plum-secondary mt-0.5"></p>
+              </div>
+            </div>
+            <div id="full-detail-switcher" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+
+          <div id="full-detail-content" class="space-y-4 text-xs"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const RISK_CUTOFF = 0.6957092945101275;
+    const VALUE_CUTOFF = 13625;
+
+    const initialPets = [
+      {
+        pet_id: "SKV-104",
+        owner_name: "Khun Ploy",
+        pet_name: "Mochi (Golden Retriever)",
+        risk_probability: 0.842,
+        historical_value: 28450,
+        last_visit: "2026-08-19",
+        recency_days: 93,
+        personalized_threshold: "60 days",
+        visit_gap: "Avg 42 days",
+        service_history: "Annual wellness, Dental scaling, Vaccination",
+        recommended_action: "Priority manual outreach & retention check-in",
+        contact_status: "Need Attention",
+        next_action: "Call owner for overdue wellness & dental check-in",
+        crm_note: ""
+      },
+      {
+        pet_id: "SKV-119",
+        owner_name: "Khun Win",
+        pet_name: "Boba (Scottish Fold)",
+        risk_probability: 0.776,
+        historical_value: 19800,
+        last_visit: "2026-09-02",
+        recency_days: 79,
+        personalized_threshold: "55 days",
+        visit_gap: "Avg 38 days",
+        service_history: "Dermatology consult, Diagnostics",
+        recommended_action: "Priority manual outreach & retention check-in",
+        contact_status: "Contacted",
+        next_action: "Confirm owner reaction to dermatology care plan",
+        crm_note: "Called on Nov 18; owner asked for morning slot availability."
+      },
+      {
+        pet_id: "SKV-142",
+        owner_name: "Khun Mint",
+        pet_name: "Tofu (French Bulldog)",
+        risk_probability: 0.731,
+        historical_value: 11200,
+        last_visit: "2026-09-14",
+        recency_days: 67,
+        personalized_threshold: "50 days",
+        visit_gap: "Avg 45 days",
+        service_history: "Vaccination, Parasite prevention",
+        recommended_action: "Selective wellness reminder review",
+        contact_status: "Follow-up",
+        next_action: "Follow up on vaccine & parasite schedule this Friday",
+        crm_note: "LINE message sent; awaiting confirmation."
+      },
+      {
+        pet_id: "SKV-188",
+        owner_name: "Khun Jane",
+        pet_name: "Kuro (Domestic Shorthair)",
+        risk_probability: 0.412,
+        historical_value: 22600,
+        last_visit: "2026-10-20",
+        recency_days: 31,
+        personalized_threshold: "65 days",
+        visit_gap: "Avg 35 days",
+        service_history: "Health checkup, Grooming/Care",
+        recommended_action: "Protect / Monitor steady cadence",
+        contact_status: "Booked",
+        next_action: "Wellness check-up booked for 2026-11-26 at 10:30",
+        crm_note: "Confirmed appointment via Sukhumvit front desk."
+      },
+      {
+        pet_id: "SKV-205",
+        owner_name: "Khun Tee",
+        pet_name: "Peanut (Poodle)",
+        risk_probability: 0.285,
+        historical_value: 8400,
+        last_visit: "2026-10-28",
+        recency_days: 23,
+        personalized_threshold: "60 days",
+        visit_gap: "Avg 50 days",
+        service_history: "Routine check-in",
+        recommended_action: "Standard passive monitor",
+        contact_status: "Closed",
+        next_action: "Completed recent routine check-in cycle",
+        crm_note: "No further outreach needed right now."
+      },
+      {
+        pet_id: "SKV-231",
+        owner_name: "Khun Beam",
+        pet_name: "Luna (Corgi)",
+        risk_probability: 0.712,
+        historical_value: 15950,
+        last_visit: "2026-08-29",
+        recency_days: 83,
+        personalized_threshold: "58 days",
+        visit_gap: "Avg 40 days",
+        service_history: "Internal medicine, Lab panel",
+        recommended_action: "Priority manual outreach & retention check-in",
+        contact_status: "Follow-up",
+        next_action: "Follow up on blood panel & internal medicine check-in",
+        crm_note: ""
+      },
+      {
+        pet_id: "SKV-254",
+        owner_name: "Khun Oat",
+        pet_name: "Milo (British Shorthair)",
+        risk_probability: 0.758,
+        historical_value: 14800,
+        last_visit: "2026-09-07",
+        recency_days: 74,
+        personalized_threshold: "52 days",
+        visit_gap: "Avg 36 days",
+        service_history: "Urinary diet consult, Wellness exam",
+        recommended_action: "Priority manual outreach & retention check-in",
+        contact_status: "No Answer",
+        next_action: "Retry phone call at 16:30 or send LINE reminder",
+        crm_note: "First call at 10:15 went to voicemail."
+      },
+      {
+        pet_id: "SKV-279",
+        owner_name: "Khun Film",
+        pet_name: "Namo (Shiba Inu)",
+        risk_probability: 0.804,
+        historical_value: 24300,
+        last_visit: "2026-08-22",
+        recency_days: 90,
+        personalized_threshold: "55 days",
+        visit_gap: "Avg 39 days",
+        service_history: "Dental prophylaxis, Senior bloodwork",
+        recommended_action: "Priority manual outreach & retention check-in",
+        contact_status: "Booked",
+        next_action: "Senior care & dental check booked for 2026-11-24 14:00",
+        crm_note: "Owner confirmed slot with Dr. Somchai."
+      }
+    ];
+
+    const CRM_STATUSES = ["Need Attention", "Contacted", "Follow-up", "Booked", "No Answer", "Closed"];
+
+    function computePriority(pet) {
+      const highR = pet.risk_probability >= RISK_CUTOFF;
+      const highV = pet.historical_value >= VALUE_CUTOFF;
+      if (highR && highV) return "P1";
+      if (highR && !highV) return "P2";
+      if (!highR && highV) return "P3";
+      return "P4";
+    }
+
+    let pets = structuredClone(initialPets);
+    let currentView = "kanban";
+    let selectedPetId = "SKV-104";
+    let fullDetailOpen = false;
+
+    function resetDemoState() {
+      pets = structuredClone(initialPets);
+      selectedPetId = pets[0].pet_id;
+      fullDetailOpen = false;
+      renderOps();
+    }
+
+    function openFullDetail(id) {
+      selectedPetId = id;
+      fullDetailOpen = true;
+      renderOps();
+      document.getElementById("full-detail-modal").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeFullDetail() {
+      fullDetailOpen = false;
+      renderOps();
+    }
+
+    function quickUpdateStatus(id, nextStatus) {
+      const target = pets.find(p => p.pet_id === id);
+      if (!target) return;
+      target.contact_status = nextStatus;
+      renderOps();
+    }
+
+    function switchPage(page) {
+      const isMgmt = page === "management";
+      document.getElementById("page-management").classList.toggle("hidden", !isMgmt);
+      document.getElementById("page-operations").classList.toggle("hidden", isMgmt);
+
+      document.getElementById("nav-management").className = isMgmt
+        ? "flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-violetcrm text-white shadow-sm"
+        : "flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-plum-secondary hover:bg-lavender-pill";
+
+      document.getElementById("nav-operations").className = !isMgmt
+        ? "flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-violetcrm text-white shadow-sm"
+        : "flex items-center gap-2.5 w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-plum-secondary hover:bg-lavender-pill";
+
+      document.getElementById("header-title").textContent = isMgmt
+        ? "Management"
+        : "CRM Operations Workspace";
+      document.getElementById("header-subtitle").textContent = isMgmt
+        ? "How is Pet retention risk looking, and where should management focus?"
+        : "Which Pet should CRM review today, and what action should happen next?";
+
+      if (!isMgmt) {
+        renderOps();
+      }
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const isKanban = mode === "kanban";
+      document.getElementById("btn-view-kanban").className = isKanban
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-violetcrm text-white transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-plum-secondary hover:text-plum transition";
+      document.getElementById("btn-view-list").className = !isKanban
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-violetcrm text-white transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-plum-secondary hover:text-plum transition";
+      renderOps();
+    }
+
+    function priorityBadgeHtml(p) {
+      const map = {
+        P1: "bg-red-100 text-red-800 border-red-200",
+        P2: "bg-amber-100 text-amber-800 border-amber-200",
+        P3: "bg-indigo-100 text-indigo-800 border-indigo-200",
+        P4: "bg-gray-100 text-gray-700 border-gray-200"
+      };
+      return `<span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${map[p] || map.P4}">${p}</span>`;
+    }
+
+    function getFilteredSortedPets() {
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const prio = document.getElementById("filter-priority").value;
+      const risk = document.getElementById("filter-risk").value;
+      const status = document.getElementById("filter-status").value;
+      const rec = document.getElementById("filter-recency").value;
+      const sortBy = document.getElementById("sort-by").value;
+
+      return pets
+        .map(p => ({ ...p, priority: computePriority(p) }))
+        .filter(p => {
+          if (q && !p.pet_id.toLowerCase().includes(q)) return false;
+          if (prio !== "ALL" && p.priority !== prio) return false;
+          if (risk === "HIGH" && p.risk_probability < RISK_CUTOFF) return false;
+          if (risk === "LOW" && p.risk_probability >= RISK_CUTOFF) return false;
+          if (status !== "ALL" && p.contact_status !== status) return false;
+          if (rec === "OVER60" && !(p.recency_days > 60)) return false;
+          if (rec === "30TO60" && !(p.recency_days >= 30 && p.recency_days <= 60)) return false;
+          if (rec === "UNDER30" && !(p.recency_days < 30)) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          if (sortBy === "val_desc") return b.historical_value - a.historical_value;
+          return b.risk_probability - a.risk_probability;
+        });
+    }
+
+    function selectPet(id) {
+      selectedPetId = id;
+      renderOps();
+    }
+
+    function savePetDetail(id) {
+      const statusEl = document.getElementById("full-edit-status") || document.getElementById("edit-status");
+      const actionEl = document.getElementById("full-edit-action") || document.getElementById("edit-action");
+      const noteEl = document.getElementById("full-edit-note") || document.getElementById("edit-note");
+      const target = pets.find(p => p.pet_id === id);
+      if (!target || !statusEl || !actionEl || !noteEl) return;
+      target.contact_status = statusEl.value;
+      if (actionEl.value.trim()) target.next_action = actionEl.value.trim();
+      target.crm_note = noteEl.value;
+      renderOps();
+      const msg = document.getElementById("full-save-feedback") || document.getElementById("save-feedback");
+      if (msg) {
+        msg.textContent = "Saved in demo session state across Kanban, List & Detail Page.";
+        msg.classList.remove("hidden");
+      }
+    }
+
+    function renderOps() {
+      const list = getFilteredSortedPets();
+      document.getElementById("result-counter").textContent = `Showing ${list.length} sample Sukhumvit Pets`;
+
+      if (list.length > 0 && !list.some(item => item.pet_id === selectedPetId)) {
+        selectedPetId = list[0].pet_id;
+      }
+
+      const pane = document.getElementById("workspace-pane");
+      if (currentView === "kanban") {
+        pane.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${CRM_STATUSES.map(col => {
+              const colItems = list.filter(item => item.contact_status === col);
+              return `
+                <div class="rounded-2xl bg-white/80 border border-lavender-card p-2.5">
+                  <div class="flex items-center justify-between border-t-2 border-violetcrm pt-2 mb-2.5">
+                    <span class="text-[11px] font-bold text-plum">${col}</span>
+                    <span class="rounded-full bg-lavender-pill px-2 py-0.5 text-[10px] font-bold text-violetcrm">${colItems.length}</span>
+                  </div>
+                  <div class="space-y-2 max-h-[520px] overflow-y-auto custom-scroll pr-0.5">
+                    ${colItems.length === 0 ? `<div class="text-[11px] text-plum-muted py-6 text-center">No Pets</div>` : colItems.map(item => {
+                      const activeRing = item.pet_id === selectedPetId ? "ring-2 ring-violetcrm border-violetcrm" : "border-lavender-card hover:border-violet-300";
+                      return `
+                        <div onclick="selectPet('${item.pet_id}')" class="cursor-pointer rounded-xl bg-white border ${activeRing} p-2.5 crm-shadow transition">
+                          <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold text-plum">${item.pet_id}</span>
+                            ${priorityBadgeHtml(item.priority)}
+                          </div>
+                          <div class="text-[11px] font-semibold text-plum mb-1">${item.pet_name}</div>
+                          <div class="text-[10.5px] text-plum-secondary space-y-0.5">
+                            <div>Risk: <strong class="text-plum">${(item.risk_probability * 100).toFixed(1)}%</strong> · Val: <strong class="text-plum">฿${item.historical_value.toLocaleString()}</strong></div>
+                            <div>Last: ${item.last_visit} (${item.recency_days}d)</div>
+                          </div>
+                          <div class="mt-2 pt-1.5 border-t border-dashed border-lavender-border text-[10.5px] font-medium text-plum">
+                            Next: ${item.next_action}
+                          </div>
+                          <button type="button" onclick="event.stopPropagation(); openFullDetail('${item.pet_id}')" class="mt-2 w-full rounded-lg bg-lavender-subtle hover:bg-lavender-pill border border-lavender-border py-1 text-[10.5px] font-bold text-violetcrm transition">
+                            Open Detail Page &rarr;
+                          </button>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        pane.innerHTML = `
+          <div class="rounded-2xl bg-white border border-lavender-card overflow-hidden crm-shadow">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-lavender-subtle border-b border-lavender-card text-plum-secondary font-bold">
+                    <th class="py-3 px-3.5">Pet ID</th>
+                    <th class="py-3 px-3">Pet &amp; Owner</th>
+                    <th class="py-3 px-3">Risk Prob</th>
+                    <th class="py-3 px-3">Hist. Value</th>
+                    <th class="py-3 px-3">Priority</th>
+                    <th class="py-3 px-3">Contact Status</th>
+                    <th class="py-3 px-3.5">Detail</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-lavender-card">
+                  ${list.map(item => {
+                    const rowSel = item.pet_id === selectedPetId ? "bg-lavender-pill/60" : "hover:bg-lavender-subtle";
+                    return `
+                      <tr onclick="selectPet('${item.pet_id}')" class="cursor-pointer transition ${rowSel}">
+                        <td class="py-2.5 px-3.5 font-bold text-plum">${item.pet_id}</td>
+                        <td class="py-2.5 px-3 text-plum"><div class="font-semibold">${item.pet_name}</div><div class="text-[11px] text-plum-muted">${item.owner_name}</div></td>
+                        <td class="py-2.5 px-3 font-semibold text-plum">${(item.risk_probability * 100).toFixed(1)}%</td>
+                        <td class="py-2.5 px-3 font-semibold text-plum">฿${item.historical_value.toLocaleString()}</td>
+                        <td class="py-2.5 px-3">${priorityBadgeHtml(item.priority)}</td>
+                        <td class="py-2.5 px-3">
+                          <span class="inline-flex rounded-full bg-lavender-pill text-violetcrm px-2.5 py-0.5 text-[11px] font-semibold">
+                            ${item.contact_status}
+                          </span>
+                        </td>
+                        <td class="py-2.5 px-3.5">
+                          <button type="button" onclick="event.stopPropagation(); openFullDetail('${item.pet_id}')" class="rounded-lg bg-violetcrm text-white px-2.5 py-1 text-[11px] font-bold hover:bg-violetcrm-hover transition">
+                            View Detail
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      renderDetailPanel();
+      renderFullDetailView();
+    }
+
+    const PORTFOLIO_SEGMENTS = {
+      ALL: {
+        label: "All Priority Groups",
+        pets: 310,
+        histValue: 3632215,
+        sharePct: "100.0%",
+        barColor: "bg-violetcrm",
+        insightTitle: "Portfolio Management Insight",
+        insightText: "เลือก Priority เพื่อดูจำนวน Pet, Historical Value และแนวทางบริหารของกลุ่มนั้นโดยเฉพาะ"
+      },
+      P1: {
+        label: "P1 · Review First",
+        pets: 16,
+        histValue: 286997,
+        sharePct: "5.2%",
+        barColor: "bg-rose-400",
+        insightTitle: "P1 · Review First",
+        insightText: "16 Pets มีทั้ง Predicted Risk และ Historical Value สูงกว่าเกณฑ์ ควรจัดลำดับการติดตามเชิงรุกเป็นอันดับแรก"
+      },
+      P2: {
+        label: "P2 · Selective Review",
+        pets: 53,
+        histValue: 436249,
+        sharePct: "17.1%",
+        barColor: "bg-amber-400",
+        insightTitle: "P2 · Selective Review",
+        insightText: "53 Pets มี Predicted Risk สูงแต่ Historical Value ต่ำกว่าเกณฑ์ พิจารณาติดตามแบบคัดเลือกตามทรัพยากรของสาขา"
+      },
+      P3: {
+        label: "P3 · Protect / Monitor",
+        pets: 74,
+        histValue: 1654140,
+        sharePct: "23.9%",
+        barColor: "bg-purple-500",
+        insightTitle: "P3 · Protect / Monitor",
+        insightText: "74 Pets มี Historical Value สูงแต่ Predicted Risk ต่ำกว่าเกณฑ์ เน้นรักษามาตรฐานการดูแลและความสัมพันธ์ต่อเนื่อง"
+      },
+      P4: {
+        label: "P4 · Monitor",
+        pets: 167,
+        histValue: 1254829,
+        sharePct: "53.9%",
+        barColor: "bg-slate-400",
+        insightTitle: "P4 · Monitor",
+        insightText: "167 Pets มี Risk และ Historical Value ต่ำกว่าเกณฑ์ เหมาะกับการติดตามตามกระบวนการปกติ"
+      }
+    };
+
+    let selectedPortfolioPriority = "ALL";
+
+    function selectPortfolioPriority(prio) {
+      selectedPortfolioPriority = prio;
+      document.querySelectorAll(".p-tab-btn").forEach(btn => {
+        const isSel = btn.getAttribute("data-p") === prio;
+        btn.className = isSel
+          ? "p-tab-btn py-2 px-3 rounded-lg text-xs font-bold bg-violetcrm text-white shadow-sm transition"
+          : "p-tab-btn py-2 px-3 rounded-lg text-xs font-bold text-plum-secondary hover:bg-lavender-pill transition";
+      });
+      renderPortfolioExplorer();
+    }
+
+    function renderPortfolioExplorer() {
+      const seg = PORTFOLIO_SEGMENTS[selectedPortfolioPriority] || PORTFOLIO_SEGMENTS.ALL;
+      const avgVal = seg.pets > 0 ? Math.round(seg.histValue / seg.pets) : 0;
+      const petsSub = selectedPortfolioPriority === "ALL" ? "All Priority Groups" : `In ${selectedPortfolioPriority} Segment`;
+      const valSub = `Across ${seg.pets.toLocaleString()} Pets`;
+
+      document.getElementById("portfolio-kpi-grid").innerHTML = `
+        <div class="rounded-2xl border border-lavender-card bg-white p-4 crm-shadow">
+          <div class="text-xs font-medium text-plum-secondary">Eligible Pets</div>
+          <div class="text-2xl font-extrabold text-plum mt-1">${seg.pets.toLocaleString()}</div>
+          <div class="text-xs text-plum-muted mt-1">${petsSub}</div>
+        </div>
+        <div class="rounded-2xl border border-lavender-card bg-white p-4 crm-shadow">
+          <div class="text-xs font-medium text-plum-secondary">Historical Value</div>
+          <div class="text-2xl font-extrabold text-plum mt-1">฿${seg.histValue.toLocaleString()}</div>
+          <div class="text-xs text-plum-muted mt-1">${valSub}</div>
+        </div>
+        <div class="rounded-2xl border border-lavender-card bg-white p-4 crm-shadow">
+          <div class="text-xs font-medium text-plum-secondary">Avg. Value / Pet</div>
+          <div class="text-2xl font-extrabold text-plum mt-1">฿${avgVal.toLocaleString()}</div>
+          <div class="text-xs text-plum-muted mt-1">Observed past revenue per Pet</div>
+        </div>
+        <div class="rounded-2xl border border-lavender-card bg-white p-4 crm-shadow">
+          <div class="text-xs font-medium text-plum-secondary">Share of Pets</div>
+          <div class="text-2xl font-extrabold text-plum mt-1">${seg.sharePct}</div>
+          <div class="text-xs text-plum-muted mt-1">Of 310 Eligible Pets</div>
+        </div>
+      `;
+
+      const distOrder = ["P1", "P2", "P3", "P4"];
+      document.getElementById("portfolio-distribution-bars").innerHTML = distOrder.map(code => {
+        const item = PORTFOLIO_SEGMENTS[code];
+        const widthPct = Math.max((item.pets / 310) * 100, 4).toFixed(1);
+        const highlight = selectedPortfolioPriority === code ? "font-extrabold text-violetcrm" : "text-plum";
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold ${highlight}">${item.label}</span>
+              <span class="font-bold text-plum">${item.pets} Pets</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-lavender-subtle overflow-hidden">
+              <div class="h-full rounded-full ${item.barColor} transition-all duration-300" style="width: ${widthPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("portfolio-insight-title").textContent = seg.insightTitle;
+      document.getElementById("portfolio-insight-text").textContent = seg.insightText;
+    }
+
+    function renderDetailPanel() {
+      const pet = pets.map(p => ({ ...p, priority: computePriority(p) })).find(p => p.pet_id === selectedPetId);
+      const badgeEl = document.getElementById("detail-priority-badge");
+      const bodyEl = document.getElementById("detail-body");
+
+      if (!pet) {
+        badgeEl.innerHTML = "";
+        bodyEl.innerHTML = `<div class="text-plum-muted py-6 text-center">No Pet matches the current filter.</div>`;
+        return;
+      }
+
+      badgeEl.innerHTML = priorityBadgeHtml(pet.priority);
+      bodyEl.innerHTML = `
+        <div class="text-base font-extrabold text-plum">${pet.pet_id}</div>
+        <div class="rounded-xl bg-lavender-subtle border border-lavender-card p-3 space-y-1.5 text-plum">
+          <div class="flex justify-between"><span class="text-plum-secondary">Risk Probability:</span><span class="font-bold">${(pet.risk_probability * 100).toFixed(1)}%</span></div>
+          <div class="flex justify-between"><span class="text-plum-secondary">Historical Value:</span><span class="font-bold">฿${pet.historical_value.toLocaleString()}</span></div>
+          <div class="flex justify-between"><span class="text-plum-secondary">Priority:</span><span class="font-bold">${pet.priority}</span></div>
+          <div class="flex justify-between"><span class="text-plum-secondary">Current Recency:</span><span class="font-semibold">${pet.recency_days} days</span></div>
+          <div class="flex justify-between"><span class="text-plum-secondary">Personalized Threshold:</span><span class="font-semibold">${pet.personalized_threshold}</span></div>
+          <div class="flex justify-between"><span class="text-plum-secondary">Historical Visit Gap:</span><span class="font-semibold">${pet.visit_gap}</span></div>
+          <div class="pt-1 border-t border-lavender-border">
+            <div class="text-plum-secondary mb-0.5">Service History:</div>
+            <div class="font-medium">${pet.service_history}</div>
+          </div>
+          <div class="pt-1 border-t border-lavender-border">
+            <div class="text-plum-secondary mb-0.5">Recommended Action:</div>
+            <div class="font-semibold text-violetcrm">${pet.recommended_action}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <div>
+            <label class="block text-[11px] font-bold text-plum-secondary mb-1">Contact Status (Demo)</label>
+            <select id="edit-status" class="w-full rounded-lg border border-lavender-border bg-white px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">
+              ${CRM_STATUSES.map(s =>
+                `<option value="${s}" ${pet.contact_status === s ? "selected" : ""}>${s}</option>`
+              ).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-plum-secondary mb-1">Next Action (Demo)</label>
+            <input id="edit-action" type="text" value="${pet.next_action.replace(/"/g, '&quot;')}" class="w-full rounded-lg border border-lavender-border bg-white px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-plum-secondary mb-1">CRM Note (Demo)</label>
+            <textarea id="edit-note" rows="2" placeholder="Add session-only review note..." class="w-full rounded-lg border border-lavender-border bg-white px-2.5 py-1.5 text-xs text-plum focus:outline-none focus:border-violetcrm">${pet.crm_note}</textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="savePetDetail('${pet.pet_id}')" class="rounded-xl bg-violetcrm hover:bg-violetcrm-hover text-white font-bold py-2 text-xs transition shadow-sm">
+              Save Update
+            </button>
+            <button type="button" onclick="openFullDetail('${pet.pet_id}')" class="rounded-xl border border-violetcrm bg-lavender-subtle hover:bg-lavender-pill text-violetcrm font-bold py-2 text-xs transition">
+              Full Detail Page
+            </button>
+          </div>
+          <div id="save-feedback" class="hidden text-[11px] font-semibold text-violetcrm text-center"></div>
+        </div>
+      `;
+    }
+
+    function renderFullDetailView() {
+      const modalEl = document.getElementById("full-detail-modal");
+      if (!fullDetailOpen) {
+        modalEl.classList.add("hidden");
+        return;
+      }
+      const pet = pets.map(p => ({ ...p, priority: computePriority(p) })).find(p => p.pet_id === selectedPetId);
+      if (!pet) {
+        modalEl.classList.add("hidden");
+        return;
+      }
+
+      modalEl.classList.remove("hidden");
+      document.getElementById("full-detail-pet-id").textContent = `${pet.pet_id} · ${pet.pet_name}`;
+      document.getElementById("full-detail-priority").innerHTML = priorityBadgeHtml(pet.priority);
+      document.getElementById("full-detail-status-pill").textContent = pet.contact_status;
+      document.getElementById("full-detail-subtitle").textContent = `Owner: ${pet.owner_name} · Last Visit: ${pet.last_visit} (${pet.recency_days} days ago)`;
+
+      document.getElementById("full-detail-switcher").innerHTML = CRM_STATUSES.map(stName => {
+        const activeCls = pet.contact_status === stName
+          ? "bg-violetcrm text-white border-violetcrm"
+          : "bg-lavender-subtle text-plum border-lavender-border hover:bg-lavender-pill";
+        return `<button type="button" onclick="quickUpdateStatus('${pet.pet_id}', '${stName}')" class="rounded-full border px-3 py-1 text-[11px] font-bold transition ${activeCls}">${stName}</button>`;
+      }).join("");
+
+      const quickPresets = [
+        "Call owner today for wellness check-in",
+        "Send LINE reminder with available morning slots",
+        "Book follow-up appointment at Sukhumvit branch",
+        "No answer — schedule second call tomorrow"
+      ];
+
+      document.getElementById("full-detail-content").innerHTML = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-3.5">
+            <div class="text-[11px] text-plum-secondary font-semibold">Risk Probability</div>
+            <div class="text-lg font-extrabold text-plum mt-0.5">${(pet.risk_probability * 100).toFixed(1)}%</div>
+            <div class="text-[11px] text-plum-muted">Cutoff: 69.57%</div>
+          </div>
+          <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-3.5">
+            <div class="text-[11px] text-plum-secondary font-semibold">Historical Value</div>
+            <div class="text-lg font-extrabold text-plum mt-0.5">฿${pet.historical_value.toLocaleString()}</div>
+            <div class="text-[11px] text-plum-muted">Cutoff: ฿13,625</div>
+          </div>
+          <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-3.5">
+            <div class="text-[11px] text-plum-secondary font-semibold">Recency vs Threshold</div>
+            <div class="text-lg font-extrabold text-plum mt-0.5">${pet.recency_days}d / ${pet.personalized_threshold}</div>
+            <div class="text-[11px] text-plum-muted">Avg gap: ${pet.visit_gap}</div>
+          </div>
+          <div class="rounded-xl border border-lavender-card bg-lavender-subtle p-3.5">
+            <div class="text-[11px] text-plum-secondary font-semibold">Recommended Action</div>
+            <div class="text-xs font-extrabold text-violetcrm mt-1">${pet.recommended_action}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 rounded-xl border border-lavender-card bg-white p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-plum">Visit &amp; Care Summary</div>
+            <div class="text-plum-secondary"><strong class="text-plum">Owner:</strong> ${pet.owner_name}</div>
+            <div class="text-plum-secondary"><strong class="text-plum">Pet:</strong> ${pet.pet_name}</div>
+            <div class="text-plum-secondary"><strong class="text-plum">Recent Services:</strong> ${pet.service_history}</div>
+            <div class="text-plum-secondary"><strong class="text-plum">Historical Visit Gap:</strong> ${pet.visit_gap}</div>
+            <div class="pt-2 border-t border-lavender-card">
+              <div class="text-[11px] font-bold text-plum-secondary mb-1.5">Quick Next-Action Presets</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${quickPresets.map(preset => `
+                  <button type="button" onclick="document.getElementById('full-edit-action').value='${preset.replace(/'/g, "\\'")}';" class="rounded-lg border border-lavender-border bg-lavender-subtle hover:bg-lavender-pill px-2.5 py-1 text-[11px] font-medium text-plum transition">
+                    + ${preset}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-xl border border-lavender-card bg-lavender-subtle p-4 space-y-3">
+            <div class="text-xs font-extrabold text-plum">CRM Workflow &amp; Notes (Demo Session)</div>
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Contact Status</label>
+              <select id="full-edit-status" class="w-full rounded-lg border border-lavender-border bg-white px-3 py-1.5 text-xs text-plum">
+                ${CRM_STATUSES.map(s => `<option value="${s}" ${pet.contact_status === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">Next Action</label>
+              <input id="full-edit-action" type="text" value="${pet.next_action.replace(/"/g, '&quot;')}" class="w-full rounded-lg border border-lavender-border bg-white px-3 py-1.5 text-xs text-plum" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-plum-secondary mb-1">CRM Note</label>
+              <textarea id="full-edit-note" rows="3" class="w-full rounded-lg border border-lavender-border bg-white px-3 py-1.5 text-xs text-plum" placeholder="Write call notes, owner preferences, or appointment details...">${pet.crm_note}</textarea>
+            </div>
+            <button type="button" onclick="savePetDetail('${pet.pet_id}')" class="w-full rounded-xl bg-violetcrm hover:bg-violetcrm-hover text-white font-bold py-2 text-xs transition shadow-sm">
+              Save Detail &amp; Sync Workspace
+            </button>
+            <div id="full-save-feedback" class="hidden text-[11px] font-semibold text-violetcrm text-center"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    renderOps();
+    renderPortfolioExplorer();
+  </script>
+</body>
+</html>
