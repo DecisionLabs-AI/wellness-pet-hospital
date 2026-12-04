@@ -1,7 +1,6 @@
 # Parallel PostgreSQL DWH migration
 
-SQLite remains the default. No Cloud writes or cutover happen on application
-startup. No scheduler, Docker, source CSV change or model retraining is required.
+This is a migration and rollback guide for an existing SQLite warehouse, not a reviewer setup step. The current app defaults to PostgreSQL (`WPH_DWH_DESTINATION=postgres`, schema `dbt_core`). Use SQLite explicitly while rehearsing a migration. Startup does not migrate data or trigger the pipeline.
 
 ## What changes
 

@@ -1,5 +1,11 @@
 # Wellness Pet Hospital · Demo launch
 
+## Inspect the UI without cloud credentials
+
+Use the [Reviewer quick start](../README.md#reviewer-quick-start-local-no-cloud-credentials). This opens the local UI and DAG definitions; it does not provide a populated warehouse or a runnable cloud pipeline.
+
+## Run the configured demo
+
 Run these commands from the existing application directory with the Python 3.11 platform environment:
 
 1. The configured local demo credentials are in the private `.secrets/demo-login.json`
@@ -20,8 +26,7 @@ Run these commands from the existing application directory with the Python 3.11 
    The existing frozen model publishes a verified pet score snapshot. Sign out before
    testing Business or OPS/CRM (or open separate browser profiles).
 
-The verified rehearsal load date is `2026-11-09`. Budget around four minutes
-for all three stages, excluding role switches and presenter time. A same-date
+Use a load date with a complete RAW partition, verified warehouse coverage and a compatible scoring snapshot. Execution time varies with the batch and external services. A same-date
 replay with identical business rows should commit zero new upserts.
 ML Observability shows the frozen Random Forest V4 (Sukhumvit): the verified active snapshot,
 re-derived validation checks, saved historical holdout metrics (kept separate from current
